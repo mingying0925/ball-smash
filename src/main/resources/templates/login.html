@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>羽林·Smash 战术指挥中心 - 登录</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="/webjars/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 自定义CSS -->
+    <link href="/css/variables.css" rel="stylesheet">
+    <link href="/css/global.css" rel="stylesheet">
+    <style>
+        body {
+            background: #0a0a0a;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(204, 255, 0, 0.02) 40px, rgba(204, 255, 0, 0.02) 41px),
+                repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(204, 255, 0, 0.02) 40px, rgba(204, 255, 0, 0.02) 41px);
+            animation: float 20s linear infinite;
+        }
+        
+        body::after {
+            content: '';
+            position: absolute;
+            top: 30%;
+            left: 20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(204, 255, 0, 0.06) 0%, transparent 70%);
+            filter: blur(40px);
+            pointer-events: none;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(50px, 50px) rotate(360deg); }
+        }
+        
+        .login-card {
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 0 40px rgba(204, 255, 0, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            animation: slideIn var(--transition-normal) ease-out;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .login-card .card-header {
+            background: rgba(204, 255, 0, 0.08);
+            color: #ccff00;
+            padding: var(--spacing-xl);
+            text-align: center;
+            border-bottom: 1px solid rgba(204, 255, 0, 0.15);
+        }
+        
+        .login-card .card-header h3 {
+            margin: 0;
+            font-weight: 700;
+            font-size: var(--font-size-2xl);
+            font-family: 'Russo One', sans-serif;
+            text-shadow: 0 0 10px rgba(204, 255, 0, 0.4);
+        }
+        
+        .login-card .card-header p {
+            margin: var(--spacing-xs) 0 0 0;
+            opacity: 0.9;
+            color: #a0a0a0;
+        }
+        
+        .login-card .card-body {
+            padding: var(--spacing-2xl);
+        }
+        
+        /* 表单动画 */
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .form-control {
+            transition: all var(--transition-fast);
+            border: 2px solid var(--border-color);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        /* 按钮动画 */
+        .btn-login {
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            font-size: var(--font-size-lg);
+            padding: var(--spacing-sm) var(--spacing-2xl);
+        }
+        
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left var(--transition-normal);
+        }
+        
+        .btn-login:hover::before {
+            left: 100%;
+        }
+        
+        /* 错误提示动画 */
+        .alert {
+            transition: all var(--transition-normal);
+            border-radius: var(--radius-lg);
+            border: none;
+        }
+        
+        .alert-danger {
+            background-color: #FEE2E2;
+            color: #DC2626;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card login-card">
+            <div class="card-header">
+                <h3>羽林·Smash 战术指挥中心</h3>
+                <p>管理员登录</p>
+            </div>
+            <div class="card-body">
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">用户名</label>
+                        <input type="text" class="form-control" id="username" name="username" required placeholder="请输入用户名">
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">密码</label>
+                        <input type="password" class="form-control" id="password" name="password" required placeholder="请输入密码">
+                    </div>
+                    <div id="errorMessage" class="alert alert-danger d-none"></div>
+                    <button type="submit" class="btn btn-primary btn-login w-100">登录</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 获取CSRF令牌
+        function getCsrfToken() {
+            const name = 'XSRF-TOKEN=';
+            const decodedCookie = decodeURIComponent(document.cookie);
+            const ca = decodedCookie.split(';');
+            for(let i = 0; i <ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) == ' ') {
+                    c = c.substring(1);
+                }
+                if (c.indexOf(name) == 0) {
+                    return c.substring(name.length, c.length);
+                }
+            }
+            return '';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            const submitBtn = document.querySelector('.btn-login');
+            
+            if (!username.trim()) {
+                errorMessage.textContent = '请输入用户名';
+                errorMessage.classList.remove('d-none');
+                return;
+            }
+            if (!password.trim()) {
+                errorMessage.textContent = '请输入密码';
+                errorMessage.classList.remove('d-none');
+                return;
+            }
+            
+            errorMessage.classList.add('d-none');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '登录中...';
+            
+            fetch('/api/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-XSRF-TOKEN': getCsrfToken()
+                },
+                credentials: 'include',
+                body: JSON.stringify({ username, password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = '/index';
+                } else {
+                    errorMessage.textContent = data.message || '登录失败';
+                    errorMessage.classList.remove('d-none');
+                }
+            })
+            .catch(error => {
+                errorMessage.textContent = '网络错误，请检查网络连接后重试';
+                errorMessage.classList.remove('d-none');
+                console.error('登录错误:', error);
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = '登录';
+            });
+        });
+    </script>
+</body>
+</html>

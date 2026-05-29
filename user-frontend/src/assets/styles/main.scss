@@ -1,0 +1,880 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+$neon-green: #ccff00;
+$neon-blue: #00f3ff;
+$neon-purple: #bc13fe;
+$cyber-red: #ff3366;
+
+$dark-bg: #0a0a0a;
+$dark-surface: #1a1a1a;
+$dark-card: #151515;
+$dark-elevated: #202020;
+
+$success-color: #10b981;
+$warning-color: #f59e0b;
+$danger-color: #ef4444;
+$info-color: #3b82f6;
+
+$text-primary: #ffffff;
+$text-secondary: #a0a0a0;
+$text-muted: #666666;
+$text-disabled: #444444;
+
+:root {
+  --neon-green: #{$neon-green};
+  --neon-blue: #{$neon-blue};
+  --cyber-red: #{$cyber-red};
+  --dark-bg: #{$dark-bg};
+  --dark-surface: #{$dark-surface};
+  --dark-card: #{$dark-card};
+  --text-primary: #{$text-primary};
+  --text-secondary: #{$text-secondary};
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: $dark-bg;
+  color: $text-primary;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(204, 255, 0, 0.5), 0 0 20px rgba(204, 255, 0, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 15px rgba(204, 255, 0, 0.7), 0 0 30px rgba(204, 255, 0, 0.5);
+  }
+}
+
+@keyframes glow-breath {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.3);
+    opacity: 0.8;
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(204, 255, 0, 0.5);
+    opacity: 1;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: $dark-bg;
+}
+::-webkit-scrollbar-thumb {
+  background: $neon-green;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b3e600;
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(204, 255, 0, 0.5), 0 0 20px rgba(204, 255, 0, 0.3);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(0, 243, 255, 0.3);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: rgba(204, 255, 0, 0.3);
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.1);
+  }
+}
+
+.glass-card-dark {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(204, 255, 0, 0.25);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(204, 255, 0, 0.08);
+  }
+}
+
+.electronic-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+
+  &.available {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(204, 255, 0, 0.3);
+    color: $neon-green;
+
+    &:hover {
+      background: rgba(204, 255, 0, 0.1);
+      border-color: rgba(204, 255, 0, 0.6);
+      box-shadow: inset 0 0 20px rgba(204, 255, 0, 0.15);
+    }
+  }
+
+  &.booked {
+    background: rgba(60, 60, 60, 0.25);
+    border-color: rgba(80, 80, 80, 0.2);
+    color: #666;
+    cursor: not-allowed;
+    opacity: 0.6;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 5px,
+      rgba(0, 0, 0, 0.1) 5px,
+      rgba(0, 0, 0, 0.1) 10px
+    );
+  }
+
+  &.selected {
+    background: rgba(204, 255, 0, 0.15);
+    border: 1px solid $neon-green;
+    box-shadow: inset 0 0 25px rgba(204, 255, 0, 0.3), 0 0 15px rgba(204, 255, 0, 0.3);
+    transform: scale(1.02);
+    animation: selected-pulse 2s ease-in-out infinite;
+  }
+
+  &.disabled {
+    background: rgba(40, 40, 40, 0.3);
+    color: #555;
+    border-color: rgba(60, 60, 60, 0.15);
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+@keyframes selected-pulse {
+  0%, 100% {
+    box-shadow: inset 0 0 25px rgba(204, 230, 0, 0.3), 0 0 15px rgba(204, 230, 0, 0.3);
+  }
+  50% {
+    box-shadow: inset 0 0 30px rgba(204, 230, 0, 0.4), 0 0 20px rgba(204, 230, 0, 0.4);
+  }
+}
+
+.text-neon {
+  color: $neon-green;
+  text-shadow: 0 0 10px rgba(204, 255, 0, 0.5), 0 0 20px rgba(204, 255, 0, 0.3);
+}
+
+.page-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: $dark-bg;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.card {
+  background: $dark-card;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: rgba(204, 255, 0, 0.2);
+    transform: translateY(-2px);
+  }
+}
+
+.status-available {
+  background-color: rgba(204, 255, 0, 0.1) !important;
+  color: $neon-green !important;
+}
+
+.status-booked {
+  background-color: rgba(255, 51, 102, 0.1) !important;
+  color: $cyber-red !important;
+}
+
+.status-maintenance {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: $text-secondary !important;
+}
+
+.status-upcoming {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+  color: $warning-color !important;
+}
+
+.time-grid {
+  display: grid;
+  gap: 8px;
+
+  .time-slot {
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: $dark-surface;
+    color: #a0a0a0;
+
+    &:hover:not(.disabled) {
+      border-color: $neon-green;
+      color: $neon-green;
+      transform: translateY(-2px);
+    }
+
+    &.selected {
+      background-color: $neon-green;
+      color: $dark-bg;
+      border-color: $neon-green;
+      font-weight: 600;
+    }
+
+    &.disabled {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #555;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.date-picker {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 0;
+
+  .date-item {
+    min-width: 70px;
+    padding: 10px 15px;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: $dark-surface;
+    transition: all 0.3s;
+
+    &:hover {
+      border-color: $neon-green;
+    }
+
+    &.active {
+      background-color: $neon-green;
+      color: $dark-bg;
+      border-color: $neon-green;
+    }
+
+    &.today {
+      border-color: $neon-blue;
+    }
+
+    .day {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .week {
+      font-size: 12px;
+      color: #909399;
+    }
+
+    &.active .week {
+      color: rgba(0, 0, 0, 0.6);
+    }
+  }
+}
+
+.booking-card {
+  border-left: 4px solid $neon-green;
+
+  &.cancelled {
+    border-left-color: $info-color;
+    opacity: 0.7;
+  }
+
+  &.completed {
+    border-left-color: $success-color;
+  }
+}
+
+.btn-neon {
+  background: $neon-green;
+  color: $dark-bg;
+  font-weight: 600;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    background: linear-gradient(45deg, transparent, rgba(204, 255, 0, 0.3), transparent);
+    filter: blur(8px);
+    opacity: 0;
+    animation: glow-breath 2s ease-in-out infinite;
+    z-index: -1;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(204, 255, 0, 0.5);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-neon-outline {
+  background: transparent;
+  color: $neon-green;
+  font-weight: 600;
+  border: 2px solid $neon-green;
+  padding: 10px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+
+  &:hover {
+    background: $neon-green;
+    color: $dark-bg;
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.4);
+  }
+}
+
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, transparent 40%, rgba(204, 255, 0, 0.4) 50%, transparent 60%);
+    filter: blur(6px);
+    opacity: 0;
+    animation: btn-glow 2.5s ease-in-out infinite;
+  }
+}
+
+@keyframes btn-glow {
+  0%, 100% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+// ═══════════════════════════════════════════════
+// Element Plus 深度覆盖 - 赛博玻璃拟态
+// ═══════════════════════════════════════════════
+
+.el-button--primary {
+  background: $neon-green !important;
+  border-color: $neon-green !important;
+  color: $dark-bg !important;
+  font-weight: 600;
+
+  &:hover {
+    background: #b3e600 !important;
+    border-color: #b3e600 !important;
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.4);
+  }
+}
+
+.el-button--default {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #fff !important;
+
+  &:hover {
+    border-color: $neon-green !important;
+    color: $neon-green !important;
+  }
+}
+
+.el-button--danger {
+  background: transparent !important;
+  border-color: $cyber-red !important;
+  color: $cyber-red !important;
+
+  &:hover {
+    background: rgba(255, 51, 102, 0.15) !important;
+    border-color: $cyber-red !important;
+    color: $cyber-red !important;
+    box-shadow: 0 0 15px rgba(255, 51, 102, 0.3);
+  }
+}
+
+.el-button--warning {
+  background: transparent !important;
+  border-color: rgba(245, 158, 11, 0.4) !important;
+  color: $warning-color !important;
+
+  &:hover {
+    background: rgba(245, 158, 11, 0.1) !important;
+    border-color: $warning-color !important;
+    color: $warning-color !important;
+  }
+}
+
+.el-button--info {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: $text-secondary !important;
+
+  &:hover {
+    color: $neon-green !important;
+    border-color: $neon-green !important;
+    background: rgba(204, 255, 0, 0.05) !important;
+  }
+}
+
+.el-button--success {
+  background: rgba(204, 255, 0, 0.1) !important;
+  border-color: rgba(204, 255, 0, 0.3) !important;
+  color: $neon-green !important;
+
+  &:hover {
+    background: rgba(204, 255, 0, 0.2) !important;
+    border-color: $neon-green !important;
+    color: $neon-green !important;
+  }
+}
+
+.el-button.is-plain {
+  background: transparent !important;
+}
+
+.el-button--danger.is-plain {
+  background: transparent !important;
+  border-color: rgba(255, 51, 102, 0.4) !important;
+  color: $cyber-red !important;
+
+  &:hover {
+    background: rgba(255, 51, 102, 0.15) !important;
+    border-color: $cyber-red !important;
+    color: $cyber-red !important;
+  }
+}
+
+.el-input__wrapper {
+  background-color: #111 !important;
+  border: 1px solid #333 !important;
+  box-shadow: none !important;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  &.is-focus {
+    border-color: $neon-green !important;
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.2) !important;
+  }
+}
+
+.el-input__inner {
+  color: #fff !important;
+
+  &::placeholder {
+    color: #666 !important;
+  }
+}
+
+.el-textarea__inner {
+  background-color: #111 !important;
+  border: 1px solid #333 !important;
+  color: #fff !important;
+
+  &:focus {
+    border-color: $neon-green !important;
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.2) !important;
+  }
+}
+
+.el-form-item__label {
+  color: #a0a0a0 !important;
+}
+
+.el-checkbox__label {
+  color: #a0a0a0 !important;
+}
+
+.el-select {
+  --el-select-border-color-hover: #{$neon-green};
+}
+
+.el-select .el-input__wrapper {
+  background-color: #111 !important;
+}
+
+.el-select-dropdown {
+  background: $dark-surface !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.el-select-dropdown__item {
+  color: #a0a0a0 !important;
+
+  &:hover {
+    background: rgba(204, 255, 0, 0.1) !important;
+    color: $neon-green !important;
+  }
+
+  &.is-selected {
+    color: $neon-green !important;
+    font-weight: 600;
+  }
+}
+
+.el-menu {
+  background: transparent !important;
+  border: none !important;
+}
+
+.el-menu-item {
+  color: #a0a0a0 !important;
+
+  &:hover {
+    color: $neon-green !important;
+    background: transparent !important;
+  }
+
+  &.is-active {
+    color: $neon-green !important;
+    font-weight: 600;
+  }
+}
+
+.el-tag {
+  border-radius: 20px;
+
+  &.el-tag--success {
+    background-color: rgba(204, 255, 0, 0.1) !important;
+    border-color: rgba(204, 255, 0, 0.3) !important;
+    color: $neon-green !important;
+  }
+
+  &.el-tag--warning {
+    background-color: rgba(245, 158, 11, 0.1) !important;
+    border-color: rgba(245, 158, 11, 0.3) !important;
+    color: $warning-color !important;
+  }
+
+  &.el-tag--danger {
+    background-color: rgba(255, 51, 102, 0.1) !important;
+    border-color: rgba(255, 51, 102, 0.3) !important;
+    color: $cyber-red !important;
+  }
+
+  &.el-tag--info {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    color: $text-secondary !important;
+  }
+
+  &.el-tag--primary {
+    background-color: rgba(204, 255, 0, 0.1) !important;
+    border-color: rgba(204, 255, 0, 0.3) !important;
+    color: $neon-green !important;
+  }
+}
+
+.el-dropdown-menu {
+  background: $dark-surface !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.el-dropdown-menu__item {
+  color: #a0a0a0 !important;
+
+  &:hover {
+    background: rgba(204, 255, 0, 0.1) !important;
+    color: $neon-green !important;
+  }
+}
+
+.el-loading-mask {
+  background-color: rgba(10, 10, 10, 0.8) !important;
+}
+
+.el-loading-spinner .path {
+  stroke: $neon-green !important;
+}
+
+.el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: #1a1a1a;
+  --el-table-row-hover-bg-color: rgba(204, 255, 0, 0.05);
+  --el-table-border-color: #333;
+  --el-table-text-color: #e0e0e0;
+  --el-table-header-text-color: #e0e0e0;
+
+  background: transparent !important;
+
+  th.el-table__cell {
+    background: #1a1a1a !important;
+    color: #e0e0e0 !important;
+    font-weight: 600;
+    border-bottom: 1px solid #333 !important;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  td.el-table__cell {
+    border-bottom: 1px solid #333 !important;
+    color: #e0e0e0 !important;
+  }
+
+  tr {
+    background: rgba(255, 255, 255, 0.02) !important;
+
+    &:hover > td.el-table__cell {
+      background: rgba(204, 255, 0, 0.05) !important;
+    }
+  }
+
+  .el-table__empty-block {
+    background: transparent !important;
+  }
+
+  .el-table__inner-wrapper::before {
+    background-color: #333 !important;
+  }
+}
+
+.el-pagination {
+  --el-pagination-bg-color: transparent;
+  --el-pagination-text-color: #a0a0a0;
+  --el-pagination-button-bg-color: transparent;
+  --el-pagination-hover-color: #{$neon-green};
+
+  .el-pager li {
+    background: transparent !important;
+    color: #a0a0a0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    margin: 0 2px;
+
+    &:hover {
+      color: $neon-green !important;
+      border-color: rgba(204, 255, 0, 0.3);
+    }
+
+    &.is-active {
+      background: $neon-green !important;
+      color: $dark-bg !important;
+      border-color: $neon-green !important;
+      font-weight: 600;
+    }
+  }
+
+  .btn-prev, .btn-next {
+    background: transparent !important;
+    color: #a0a0a0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+
+    &:hover {
+      color: $neon-green !important;
+    }
+  }
+}
+
+.el-descriptions {
+  background: transparent !important;
+
+  .el-descriptions__header {
+    color: #fff !important;
+  }
+
+  .el-descriptions__label {
+    background: $dark-card !important;
+    color: #888 !important;
+  }
+
+  .el-descriptions__content {
+    background: rgba(255, 255, 255, 0.02) !important;
+    color: #fff !important;
+  }
+}
+
+.el-steps {
+  .el-step__title {
+    color: #666 !important;
+  }
+
+  .el-step__title.is-process {
+    color: $neon-green !important;
+  }
+
+  .el-step__head.is-process {
+    color: $neon-green;
+    border-color: $neon-green;
+
+    .el-step__icon {
+      background: $neon-green;
+      color: $dark-bg;
+    }
+  }
+
+  .el-step__head.is-finish {
+    color: $neon-blue;
+    border-color: $neon-blue;
+
+    .el-step__icon {
+      background: $neon-blue;
+      color: $dark-bg;
+    }
+  }
+
+  .el-step__title.is-finish {
+    color: $neon-blue !important;
+  }
+
+  .el-step__icon.is-text {
+    background: transparent;
+  }
+}
+
+.el-dialog {
+  background: $dark-surface !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px !important;
+
+  .el-dialog__header {
+    border-bottom: 1px solid #333;
+  }
+
+  .el-dialog__title {
+    color: #fff !important;
+  }
+
+  .el-dialog__body {
+    color: #e0e0e0 !important;
+  }
+}
+
+.el-message-box {
+  background: $dark-surface !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  .el-message-box__title {
+    color: #fff !important;
+  }
+
+  .el-message-box__message {
+    color: #e0e0e0 !important;
+  }
+}
+
+.el-empty__description {
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 10px;
+  }
+
+  .time-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .el-table {
+    display: block;
+  }
+
+  .el-table__body-wrapper {
+    overflow-x: auto;
+  }
+
+  .el-table__header-wrapper {
+    overflow-x: auto;
+  }
+
+  .el-table__inner-wrapper {
+    overflow-x: auto;
+  }
+
+  .card {
+    margin-bottom: 12px;
+    padding: 14px;
+  }
+
+  .btn-neon {
+    padding: 10px 18px;
+    font-size: 0.85rem;
+  }
+
+  .btn-neon-outline {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+
+  .date-picker {
+    gap: 6px;
+    padding: 6px 0;
+
+    .date-item {
+      min-width: 56px;
+      padding: 8px 10px;
+
+      .day {
+        font-size: 16px;
+      }
+    }
+  }
+
+  .booking-card {
+    padding: 14px;
+  }
+}

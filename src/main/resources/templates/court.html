@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>羽林·Smash 战术指挥中心 - 场地管理</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="/webjars/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 自定义CSS -->
+    <link href="/css/variables.css" rel="stylesheet">
+    <link href="/css/global.css" rel="stylesheet">
+    <style>
+        /* 页面标题样式 */
+        h2 {
+            font-weight: var(--font-weight-bold);
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xl);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+        
+        /* 统计卡片样式 */
+        .stats-cards {
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .stat-card {
+            background: var(--surface-color);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+            text-align: center;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: var(--spacing-xs);
+            font-family: 'Inter', sans-serif;
+            color: #ccff00;
+            text-shadow: 0 0 10px rgba(204, 255, 0, 0.3);
+        }
+        
+        .stat-label {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* 表格容器样式 */
+        .table-container {
+            background: var(--surface-color);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+        
+        /* 状态标签优化 */
+        .status-badge {
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-weight: var(--font-weight-semibold);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-2xl);
+            font-size: var(--font-size-sm);
+        }
+        
+        .status-badge:hover {
+            opacity: 0.9;
+            transform: scale(1.1);
+        }
+        
+        /* 按钮优化 */
+        .btn-sm {
+            padding: var(--spacing-xs) var(--spacing-md);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-fast);
+        }
+        
+        /* 动画效果 */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stat-card, .table-container {
+            animation: slideInUp var(--transition-normal) ease-out;
+        }
+        
+        /* 响应式优化 */
+        @media (max-width: 768px) {
+            .stats-cards .row {
+                gap: var(--spacing-md);
+            }
+            
+            .table-container {
+                padding: var(--spacing-md);
+                overflow-x: auto;
+            }
+            
+            .stat-number {
+                font-size: var(--font-size-2xl);
+            }
+        }
+        
+        /* 加载状态 */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-fast);
+        }
+        
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(204, 255, 0, 0.2);
+            border-top-color: #ccff00;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/index">羽林·Smash 战术指挥中心</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/index">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/courts">场地管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/bookings">预约管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/stringing-admin">穿线服务管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/coaches-admin">教练管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/users">用户管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout">退出登录</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>场地管理</h2>
+        
+        <!-- 场地状态统计 -->
+        <div class="stats-cards">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-number text-success" id="availableCount">0</div>
+                        <div class="stat-label">可用场地</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="stat-card">
+                        <div class="stat-number text-warning" id="maintenanceCount">0</div>
+                        <div class="stat-label">维护中场地</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 场地列表表格 -->
+        <div class="table-container">
+            <h3 class="mb-4 text-center" style="font-weight: var(--font-weight-semibold); color: var(--text-primary);">场地列表</h3>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>场地编号</th>
+                            <th>场地名称</th>
+                            <th>当前状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="courtTableBody">
+                        <!-- 场地数据将通过JavaScript动态加载 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 加载动画 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 获取CSRF令牌
+        function getCsrfToken() {
+            const name = 'XSRF-TOKEN=';
+            const decodedCookie = decodeURIComponent(document.cookie);
+            const ca = decodedCookie.split(';');
+            for(let i = 0; i <ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) == ' ') {
+                    c = c.substring(1);
+                }
+                if (c.indexOf(name) == 0) {
+                    return c.substring(name.length, c.length);
+                }
+            }
+            return '';
+        }
+
+        // 显示加载动画
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('active');
+        }
+        
+        // 隐藏加载动画
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('active');
+        }
+        
+        // 更新场地状态统计
+        function updateStats(courts) {
+            const availableCount = courts.filter(court => court.status === 0).length;
+            const maintenanceCount = courts.filter(court => court.status === 1).length;
+            
+            document.getElementById('availableCount').textContent = availableCount;
+            document.getElementById('maintenanceCount').textContent = maintenanceCount;
+        }
+        
+        // 获取场地列表
+        function getCourts() {
+            showLoading();
+            
+            fetch('/api/courts', {
+                credentials: 'include'
+            })
+                .then(response => response.json())
+                .then(data => {
+                    const tableBody = document.getElementById('courtTableBody');
+                    tableBody.innerHTML = '';
+                    
+                    // 处理统一响应格式
+                    if (data.success && data.data) {
+                        // 更新场地状态统计
+                        updateStats(data.data);
+                        
+                        data.data.forEach(court => {
+                            const statusText = court.status === 0 ? '可用' : '维护中';
+                            const statusClass = court.status === 0 ? 'bg-success' : 'bg-warning';
+                            const toggleText = court.status === 0 ? '设为维护' : '设为可用';
+                            const newStatus = court.status === 0 ? 1 : 0;
+                            
+                            const row = `
+                                <tr>
+                                    <td>${court.id}</td>
+                                    <td>${court.name}</td>
+                                    <td>
+                                        <span class="badge ${statusClass} status-badge">${statusText}</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm ${court.status === 0 ? 'btn-warning' : 'btn-success'}" 
+                                                onclick="toggleCourtStatus(${court.id}, ${newStatus})">
+                                            ${toggleText}
+                                        </button>
+                                    </td>
+                                </tr>
+                            `;
+                            tableBody.innerHTML += row;
+                        });
+                    } else {
+                        console.error('获取场地列表失败:', data.message || '未知错误');
+                        alert('获取场地列表失败：' + (data.message || '未知错误'));
+                    }
+                })
+                .catch(error => {
+                    console.error('获取场地列表失败:', error);
+                    alert('获取场地列表失败，请稍后重试');
+                })
+                .finally(() => {
+                    hideLoading();
+                });
+        }
+
+        // 切换场地状态
+        function toggleCourtStatus(courtId, newStatus) {
+            if (confirm('确定要修改该场地的状态吗？')) {
+                showLoading();
+                
+                fetch(`/api/courts/${courtId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-XSRF-TOKEN': getCsrfToken()
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({ status: newStatus })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // 使用更友好的提示方式
+                        const statusText = newStatus === 0 ? '可用' : '维护中';
+                        alert(`场地状态已更新为${statusText}`);
+                        getCourts(); // 重新加载场地列表
+                    } else {
+                        alert('场地状态更新失败：' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('更新场地状态失败:', error);
+                    alert('更新场地状态失败，请稍后重试');
+                })
+                .finally(() => {
+                    hideLoading();
+                });
+            }
+        }
+
+        // 页面加载时获取场地列表
+        window.onload = getCourts;
+    </script>
+</body>
+</html>

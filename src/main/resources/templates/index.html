@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>羽林·Smash 战术指挥中心</title>
+    <link href="/webjars/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/variables.css" rel="stylesheet">
+    <link href="/css/global.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+    <style>
+        .welcome-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 60px 0;
+            border-radius: 20px;
+            margin-bottom: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 15% 80%, rgba(204, 255, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 20%, rgba(0, 243, 255, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .welcome-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100%;
+            background:
+                repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(204, 255, 0, 0.03) 40px, rgba(204, 255, 0, 0.03) 41px),
+                repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(204, 255, 0, 0.03) 40px, rgba(204, 255, 0, 0.03) 41px);
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .welcome-section .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-section h1 {
+            font-family: 'Russo One', sans-serif;
+            font-weight: 700;
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            color: #ccff00;
+            text-shadow: 0 0 10px rgba(204, 255, 0, 0.4), 0 0 20px rgba(204, 255, 0, 0.2);
+            animation: fadeIn 0.3s ease-out 0.2s both;
+        }
+
+        .welcome-section .lead {
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+            opacity: 0.95;
+            color: #e0e0e0;
+            animation: fadeIn 0.3s ease-out 0.4s both;
+        }
+
+        .welcome-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            color: #a0a0a0;
+            animation: fadeIn 0.3s ease-out 0.6s both;
+        }
+
+        .feature-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 16px;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 25px rgba(204, 255, 0, 0.15);
+            border-color: rgba(204, 255, 0, 0.3);
+        }
+
+        .feature-card .card-header {
+            background: rgba(204, 255, 0, 0.08) !important;
+            color: #ccff00 !important;
+            padding: 24px;
+            border: none;
+            border-bottom: 1px solid rgba(204, 255, 0, 0.15);
+            font-family: 'Russo One', sans-serif;
+        }
+
+        .feature-card .card-body {
+            flex: 1;
+            padding: 32px;
+            background: transparent;
+        }
+
+        .feature-card .card-title {
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+
+        .feature-card .card-text {
+            color: #a0a0a0;
+            margin-bottom: 24px;
+            flex: 1;
+        }
+
+        .feature-card .btn {
+            font-weight: 600;
+            padding: 8px 24px;
+            transition: all 0.15s ease;
+            border-radius: 8px;
+        }
+
+        .feature-card:nth-child(1) { animation: fadeIn 0.3s ease-out 0.3s both; }
+        .feature-card:nth-child(2) { animation: fadeIn 0.3s ease-out 0.5s both; }
+        .feature-card:nth-child(3) { animation: fadeIn 0.3s ease-out 0.7s both; }
+
+        #currentDate {
+            font-weight: 600;
+            background: rgba(204, 255, 0, 0.1);
+            color: #ccff00;
+            padding: 4px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(204, 255, 0, 0.2);
+        }
+
+        .chart-section {
+            margin-top: 48px;
+            margin-bottom: 48px;
+        }
+
+        .chart-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .chart-card:hover {
+            border-color: rgba(204, 255, 0, 0.25);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(204, 255, 0, 0.06);
+        }
+
+        .chart-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(204, 255, 0, 0.2), transparent);
+        }
+
+        .chart-card-header {
+            padding: 20px 24px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chart-card-header h3 {
+            font-family: 'Russo One', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 0.08em;
+            color: #ccff00;
+            text-shadow: 0 0 8px rgba(204, 255, 0, 0.3);
+            margin: 0;
+        }
+
+        .chart-card-header .chart-tag {
+            font-family: 'Russo One', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 360px;
+            padding: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .welcome-section {
+                padding: 40px 0;
+            }
+            .welcome-section h1 {
+                font-size: 1.8rem;
+            }
+            .welcome-section .lead {
+                font-size: 1.1rem;
+            }
+            .chart-container {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/index">羽林·Smash 战术指挥中心</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/index">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/courts">场地管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/bookings">预约管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/stringing-admin">穿线服务管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/coaches-admin">教练管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/users">用户管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout">退出登录</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="welcome-section text-center">
+            <h1>欢迎回到战术指挥中心</h1>
+            <p class="lead mt-3">高效管理羽毛球场地预约，掌控场馆运营全局</p>
+            <p class="mt-2">当前日期：<span id="currentDate"></span></p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card feature-card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">场地管理</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">管理5个羽毛球场地的状态，支持启用/维护模式切换</p>
+                        <a href="/courts" class="btn btn-primary">进入场地管理</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">预约管理</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">查看、新增和取消预约，按日期查询所有预约记录</p>
+                        <a href="/bookings" class="btn btn-primary">进入预约管理</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">系统信息</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">查看系统状态和统计信息，了解场馆运营情况</p>
+                        <button class="btn btn-primary" onclick="showSystemInfo()">查看系统信息</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <h3>预约走势</h3>
+                            <span class="chart-tag">7D TREND</span>
+                        </div>
+                        <div id="bookingTrendChart" class="chart-container"></div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <h3>战力分布</h3>
+                            <span class="chart-tag">RADAR</span>
+                        </div>
+                        <div id="userRadarChart" class="chart-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="systemInfoModal" tabindex="-1" aria-labelledby="systemInfoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background: rgba(15, 15, 25, 0.95); backdrop-filter: blur(20px); border: 1px solid rgba(204, 255, 0, 0.2); border-radius: 16px; color: #e0e0e0;">
+                <div class="modal-header" style="border-bottom: 1px solid rgba(204, 255, 0, 0.15); padding: 20px 24px;">
+                    <h5 class="modal-title" id="systemInfoModalLabel" style="color: #ccff00; font-family: 'Russo One', sans-serif; text-shadow: 0 0 8px rgba(204, 255, 0, 0.3);">
+                        ⚡ 系统运行状态
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" style="padding: 24px;">
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(255,255,255,0.04); border-radius: 10px; border: 1px solid rgba(255,255,255,0.06);">
+                            <span style="color: #a0a0a0;">系统版本</span>
+                            <span style="color: #ccff00; font-weight: 600; font-family: monospace;">v2.0</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(255,255,255,0.04); border-radius: 10px; border: 1px solid rgba(255,255,255,0.06);">
+                            <span style="color: #a0a0a0;">服务器状态</span>
+                            <span style="display: flex; align-items: center; gap: 6px;">
+                                <span style="width: 8px; height: 8px; border-radius: 50%; background: #ccff00; box-shadow: 0 0 6px #ccff00; display: inline-block; animation: pulse 2s ease-in-out infinite;"></span>
+                                <span style="color: #ccff00; font-weight: 600;">运行中</span>
+                            </span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(255,255,255,0.04); border-radius: 10px; border: 1px solid rgba(255,255,255,0.06);">
+                            <span style="color: #a0a0a0;">数据库连接</span>
+                            <span style="display: flex; align-items: center; gap: 6px;">
+                                <span style="width: 8px; height: 8px; border-radius: 50%; background: #ccff00; box-shadow: 0 0 6px #ccff00; display: inline-block; animation: pulse 2s ease-in-out infinite;"></span>
+                                <span style="color: #ccff00; font-weight: 600;">正常</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="border-top: 1px solid rgba(204, 255, 0, 0.15); padding: 16px 24px;">
+                    <button type="button" class="btn" data-bs-dismiss="modal" style="background: #ccff00; color: #0a0a0a; font-weight: 700; border: none; border-radius: 8px; padding: 8px 24px; transition: all 0.15s ease;" onmouseover="this.style.boxShadow='0 0 15px rgba(204,255,0,0.5)'" onmouseout="this.style.boxShadow='none'">确认</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const now = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+        document.getElementById('currentDate').textContent = now.toLocaleDateString('zh-CN', options);
+
+        function showSystemInfo() {
+            const modal = new bootstrap.Modal(document.getElementById('systemInfoModal'));
+            modal.show();
+        }
+
+        function initBookingTrendChart(data) {
+            const chartDom = document.getElementById('bookingTrendChart');
+            const chart = echarts.init(chartDom, null, { renderer: 'canvas' });
+
+            const dates = data.map(d => d.label);
+            const counts = data.map(d => d.count);
+
+            const option = {
+                backgroundColor: 'transparent',
+                grid: {
+                    top: 40,
+                    right: 30,
+                    bottom: 30,
+                    left: 50
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    backgroundColor: 'rgba(10, 10, 10, 0.9)',
+                    borderColor: 'rgba(204, 255, 0, 0.3)',
+                    borderWidth: 1,
+                    textStyle: {
+                        color: '#e0e0e0',
+                        fontFamily: 'Inter, sans-serif',
+                        fontSize: 13
+                    },
+                    axisPointer: {
+                        lineStyle: {
+                            color: 'rgba(204, 255, 0, 0.3)',
+                            type: 'dashed'
+                        }
+                    }
+                },
+                xAxis: {
+                    type: 'category',
+                    data: dates,
+                    axisLine: {
+                        lineStyle: { color: 'rgba(255, 255, 255, 0.1)' }
+                    },
+                    axisTick: { show: false },
+                    axisLabel: {
+                        color: '#666',
+                        fontFamily: 'Russo One, monospace',
+                        fontSize: 11
+                    }
+                },
+                yAxis: {
+                    type: 'value',
+                    splitLine: {
+                        lineStyle: {
+                            color: 'rgba(255, 255, 255, 0.04)',
+                            type: 'dashed'
+                        }
+                    },
+                    axisLine: { show: false },
+                    axisTick: { show: false },
+                    axisLabel: {
+                        color: '#555',
+                        fontFamily: 'Russo One, monospace',
+                        fontSize: 11
+                    }
+                },
+                series: [{
+                    type: 'line',
+                    data: counts,
+                    smooth: true,
+                    symbol: 'circle',
+                    symbolSize: 8,
+                    lineStyle: {
+                        color: '#ccff00',
+                        width: 3,
+                        shadowColor: 'rgba(204, 255, 0, 0.4)',
+                        shadowBlur: 12,
+                        shadowOffsetY: 4
+                    },
+                    itemStyle: {
+                        color: '#ccff00',
+                        borderColor: '#0a0a0a',
+                        borderWidth: 2,
+                        shadowColor: 'rgba(204, 255, 0, 0.6)',
+                        shadowBlur: 8
+                    },
+                    areaStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            { offset: 0, color: 'rgba(204, 255, 0, 0.35)' },
+                            { offset: 0.5, color: 'rgba(204, 255, 0, 0.1)' },
+                            { offset: 1, color: 'rgba(204, 255, 0, 0)' }
+                        ])
+                    },
+                    animationDuration: 1500,
+                    animationEasing: 'cubicOut'
+                }]
+            };
+
+            chart.setOption(option);
+            window.addEventListener('resize', () => chart.resize());
+        }
+
+        function initUserRadarChart(data) {
+            const chartDom = document.getElementById('userRadarChart');
+            const chart = echarts.init(chartDom, null, { renderer: 'canvas' });
+
+            const indicators = data.indicators;
+            const values = data.values;
+
+            const option = {
+                backgroundColor: 'transparent',
+                radar: {
+                    indicator: indicators,
+                    shape: 'polygon',
+                    radius: '68%',
+                    axisName: {
+                        color: '#888',
+                        fontFamily: 'Noto Sans SC, sans-serif',
+                        fontSize: 12,
+                        fontWeight: 600
+                    },
+                    splitArea: {
+                        areaStyle: {
+                            color: [
+                                'rgba(204, 255, 0, 0.01)',
+                                'rgba(204, 255, 0, 0.02)',
+                                'rgba(204, 255, 0, 0.03)',
+                                'rgba(204, 255, 0, 0.04)',
+                                'rgba(204, 255, 0, 0.05)'
+                            ]
+                        }
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: 'rgba(255, 255, 255, 0.06)',
+                            type: 'dashed'
+                        }
+                    },
+                    axisLine: {
+                        lineStyle: {
+                            color: 'rgba(255, 255, 255, 0.08)'
+                        }
+                    }
+                },
+                series: [{
+                    type: 'radar',
+                    data: [{
+                        value: values,
+                        name: '用户战力',
+                        lineStyle: {
+                            color: '#ccff00',
+                            width: 2,
+                            shadowColor: 'rgba(204, 255, 0, 0.5)',
+                            shadowBlur: 10
+                        },
+                        itemStyle: {
+                            color: '#ccff00',
+                            borderColor: '#0a0a0a',
+                            borderWidth: 2,
+                            shadowColor: 'rgba(204, 255, 0, 0.6)',
+                            shadowBlur: 6
+                        },
+                        areaStyle: {
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                { offset: 0, color: 'rgba(204, 255, 0, 0.3)' },
+                                { offset: 1, color: 'rgba(0, 50, 120, 0.15)' }
+                            ])
+                        },
+                        symbol: 'circle',
+                        symbolSize: 6
+                    }],
+                    animationDuration: 1500,
+                    animationEasing: 'cubicOut'
+                }]
+            };
+
+            chart.setOption(option);
+            window.addEventListener('resize', () => chart.resize());
+        }
+
+        async function loadDashboardCharts() {
+            try {
+                const trendRes = await fetch('/api/dashboard/booking-trend');
+                const trendJson = await trendRes.json();
+                if (trendJson.success && trendJson.data) {
+                    initBookingTrendChart(trendJson.data);
+                }
+            } catch (e) {
+                console.error('加载预约走势图失败:', e);
+                initBookingTrendChart([
+                    { label: '4/17', count: 3 }, { label: '4/18', count: 5 },
+                    { label: '4/19', count: 8 }, { label: '4/20', count: 6 },
+                    { label: '4/21', count: 4 }, { label: '4/22', count: 7 },
+                    { label: '4/23', count: 9 }
+                ]);
+            }
+
+            try {
+                const radarRes = await fetch('/api/dashboard/user-radar');
+                const radarJson = await radarRes.json();
+                if (radarJson.success && radarJson.data) {
+                    initUserRadarChart(radarJson.data);
+                }
+            } catch (e) {
+                console.error('加载战力雷达图失败:', e);
+                initUserRadarChart({
+                    indicators: [
+                        { name: '力量', max: 100 }, { name: '速度', max: 100 },
+                        { name: '技巧', max: 100 }, { name: '体力', max: 100 },
+                        { name: '战术', max: 100 }, { name: '心理', max: 100 }
+                    ],
+                    values: [65, 58, 72, 50, 60, 55]
+                });
+            }
+        }
+
+        loadDashboardCharts();
+    </script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+2026-05-27 21:41:31.526 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-05-27 21:41:31.582 INFO  [main] com.itheima.ball.BallApplication - Starting BallApplication v0.0.1-SNAPSHOT using Java 21.0.1 with PID 10496 (D:\development\ball\target\ball-0.0.1-SNAPSHOT.jar started by mingyingplus in D:\development\ball)
+2026-05-27 21:41:31.583 DEBUG [main] com.itheima.ball.BallApplication - Running with Spring Boot v3.3.4, Spring v6.1.13
+2026-05-27 21:41:31.583 INFO  [main] com.itheima.ball.BallApplication - The following 1 profile is active: "dev"
+2026-05-27 21:41:32.468 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-27 21:41:32.528 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 52 ms. Found 11 JPA repository interfaces.
+2026-05-27 21:41:33.488 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2026-05-27 21:41:33.508 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2026-05-27 21:41:33.515 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-27 21:41:33.516 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-05-27 21:41:33.572 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-27 21:41:33.573 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1943 ms
+2026-05-27 21:41:33.696 DEBUG [main] com.zaxxer.hikari.HikariConfig - Driver class com.mysql.cj.jdbc.Driver found in Thread context class loader org.springframework.boot.loader.launch.LaunchedClassLoader@1a6c5a9e
+2026-05-27 21:41:33.911 INFO  [main] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-27 21:41:34.066 INFO  [main] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-05-27 21:41:34.099 INFO  [main] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-05-27 21:41:34.333 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-27 21:41:34.355 DEBUG [main] com.zaxxer.hikari.HikariConfig - BallHikariCP - configuration:
+2026-05-27 21:41:34.358 DEBUG [main] com.zaxxer.hikari.HikariConfig - allowPoolSuspension.............false
+2026-05-27 21:41:34.359 DEBUG [main] com.zaxxer.hikari.HikariConfig - autoCommit......................true
+2026-05-27 21:41:34.359 DEBUG [main] com.zaxxer.hikari.HikariConfig - catalog.........................none
+2026-05-27 21:41:34.359 DEBUG [main] com.zaxxer.hikari.HikariConfig - connectionInitSql...............none
+2026-05-27 21:41:34.359 DEBUG [main] com.zaxxer.hikari.HikariConfig - connectionTestQuery.............none
+2026-05-27 21:41:34.359 DEBUG [main] com.zaxxer.hikari.HikariConfig - connectionTimeout...............30000
+2026-05-27 21:41:34.359 DEBUG [main] com.zaxxer.hikari.HikariConfig - dataSource......................none
+2026-05-27 21:41:34.359 DEBUG [main] com.zaxxer.hikari.HikariConfig - dataSourceClassName.............none
+2026-05-27 21:41:34.359 DEBUG [main] com.zaxxer.hikari.HikariConfig - dataSourceJNDI..................none
+2026-05-27 21:41:34.360 DEBUG [main] com.zaxxer.hikari.HikariConfig - dataSourceProperties............{password=<masked>}
+2026-05-27 21:41:34.360 DEBUG [main] com.zaxxer.hikari.HikariConfig - driverClassName................."com.mysql.cj.jdbc.Driver"
+2026-05-27 21:41:34.360 DEBUG [main] com.zaxxer.hikari.HikariConfig - exceptionOverrideClassName......none
+2026-05-27 21:41:34.360 DEBUG [main] com.zaxxer.hikari.HikariConfig - healthCheckProperties...........{}
+2026-05-27 21:41:34.360 DEBUG [main] com.zaxxer.hikari.HikariConfig - healthCheckRegistry.............none
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - idleTimeout.....................300000
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - initializationFailTimeout.......1
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - isolateInternalQueries..........false
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - jdbcUrl.........................jdbc:mysql://localhost:3306/ball_court?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - keepaliveTime...................0
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - leakDetectionThreshold..........0
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - maxLifetime.....................1800000
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - maximumPoolSize.................20
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - metricRegistry..................none
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - metricsTrackerFactory...........none
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - minimumIdle.....................5
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - password........................<masked>
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - poolName........................"BallHikariCP"
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - readOnly........................false
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - registerMbeans..................false
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - scheduledExecutor...............none
+2026-05-27 21:41:34.361 DEBUG [main] com.zaxxer.hikari.HikariConfig - schema..........................none
+2026-05-27 21:41:34.363 DEBUG [main] com.zaxxer.hikari.HikariConfig - threadFactory...................internal
+2026-05-27 21:41:34.363 DEBUG [main] com.zaxxer.hikari.HikariConfig - transactionIsolation............default
+2026-05-27 21:41:34.363 DEBUG [main] com.zaxxer.hikari.HikariConfig - username........................"root"
+2026-05-27 21:41:34.363 DEBUG [main] com.zaxxer.hikari.HikariConfig - validationTimeout...............5000
+2026-05-27 21:41:34.363 INFO  [main] com.zaxxer.hikari.HikariDataSource - BallHikariCP - Starting...
+2026-05-27 21:41:34.547 INFO  [main] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@4583b617
+2026-05-27 21:41:34.549 INFO  [main] com.zaxxer.hikari.HikariDataSource - BallHikariCP - Start completed.
+2026-05-27 21:41:34.625 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(12, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@55f6f965) replaced previous registration(org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@40ddf339)
+2026-05-27 21:41:34.625 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(-9, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@c83ed77) replaced previous registration(org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@d271a54)
+2026-05-27 21:41:34.626 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(-3, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@6ff8e744) replaced previous registration(org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@409395b9)
+2026-05-27 21:41:34.626 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(4003, org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@53e82089) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@66a8751a)
+2026-05-27 21:41:34.626 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(4001, org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@4ec27c4c) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@12200670)
+2026-05-27 21:41:34.626 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(4002, org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@5e80d5) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@257b3561)
+2026-05-27 21:41:34.626 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(2004, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@78861d9e) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@6a878778)
+2026-05-27 21:41:34.626 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(2005, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@1eabfad5) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@6207145c)
+2026-05-27 21:41:34.626 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(2011, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@2a259f6f) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@7ccf6114)
+2026-05-27 21:41:34.663 DEBUG [BallHikariCP housekeeper] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - Before cleanup stats (total=1, active=0, idle=1, waiting=0)
+2026-05-27 21:41:34.663 DEBUG [BallHikariCP housekeeper] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - After cleanup  stats (total=1, active=0, idle=1, waiting=0)
+2026-05-27 21:41:34.667 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@1d98b7a
+2026-05-27 21:41:34.710 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - After adding stats (total=2, active=0, idle=2, waiting=0)
+2026-05-27 21:41:34.715 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@40e48141
+2026-05-27 21:41:34.756 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - After adding stats (total=3, active=0, idle=3, waiting=0)
+2026-05-27 21:41:34.759 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@716ec23d
+2026-05-27 21:41:34.803 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - After adding stats (total=4, active=0, idle=4, waiting=0)
+2026-05-27 21:41:34.806 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@20cb7e0e
+2026-05-27 21:41:34.849 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - After adding stats (total=5, active=0, idle=5, waiting=0)
+2026-05-27 21:41:35.370 INFO  [main] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-27 21:41:35.421 DEBUG [main] org.hibernate.SQL - 
+    alter table booking 
+       modify column discount_rate tinyint default 100 not null
+2026-05-27 21:41:35.450 DEBUG [main] org.hibernate.SQL - 
+    alter table booking 
+       modify column payment_status tinyint default 0 not null
+2026-05-27 21:41:35.460 DEBUG [main] org.hibernate.SQL - 
+    alter table booking 
+       modify column booking_status tinyint default 0 not null
+2026-05-27 21:41:35.469 DEBUG [main] org.hibernate.SQL - 
+    alter table coaches 
+       modify column bio TEXT
+2026-05-27 21:41:35.483 DEBUG [main] org.hibernate.SQL - 
+    alter table coaches 
+       modify column status tinyint default 0 not null
+2026-05-27 21:41:35.491 DEBUG [main] org.hibernate.SQL - 
+    alter table `court` 
+       modify column `status` tinyint default 0 not null
+2026-05-27 21:41:35.501 DEBUG [main] org.hibernate.SQL - 
+    alter table squad_match 
+       modify column joined_slots tinyint default 0 not null
+2026-05-27 21:41:35.511 DEBUG [main] org.hibernate.SQL - 
+    alter table squad_match 
+       modify column level tinyint default 1 not null
+2026-05-27 21:41:35.520 DEBUG [main] org.hibernate.SQL - 
+    alter table squad_match 
+       modify column status tinyint default 0 not null
+2026-05-27 21:41:35.527 DEBUG [main] org.hibernate.SQL - 
+    alter table squad_match 
+       modify column total_slots tinyint default 4 not null
+2026-05-27 21:41:35.536 DEBUG [main] org.hibernate.SQL - 
+    alter table stringing_config 
+       modify column config_value TEXT
+2026-05-27 21:41:35.546 DEBUG [main] org.hibernate.SQL - 
+    alter table stringing_order 
+       modify column admin_notes TEXT
+2026-05-27 21:41:35.560 DEBUG [main] org.hibernate.SQL - 
+    alter table stringing_order 
+       modify column delivery_address TEXT
+2026-05-27 21:41:35.571 DEBUG [main] org.hibernate.SQL - 
+    alter table stringing_order 
+       modify column user_notes TEXT
+2026-05-27 21:41:35.581 DEBUG [main] org.hibernate.SQL - 
+    alter table users 
+       modify column gender tinyint default 0
+2026-05-27 21:41:35.601 DEBUG [main] org.hibernate.SQL - 
+    alter table users 
+       modify column member_discount tinyint default 100
+2026-05-27 21:41:35.611 DEBUG [main] org.hibernate.SQL - 
+    alter table users 
+       modify column member_level tinyint default 0
+2026-05-27 21:41:35.622 DEBUG [main] org.hibernate.SQL - 
+    alter table users 
+       modify column member_status tinyint default 0
+2026-05-27 21:41:35.634 DEBUG [main] org.hibernate.SQL - 
+    alter table users 
+       modify column status tinyint default 0
+2026-05-27 21:41:35.723 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-27 21:41:36.138 INFO  [main] o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-05-27 21:41:37.034 WARN  [main] o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 458fbd2a-80fe-4bd8-8d36-6a53237b8bb0
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-05-27 21:41:37.056 INFO  [main] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-05-27 21:41:37.184 DEBUG [main] o.s.w.s.s.s.WebSocketHandlerMapping - Patterns [/ws/matchmaking] in 'webSocketHandlerMapping'
+2026-05-27 21:41:37.211 INFO  [main] o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-05-27 21:41:37.301 DEBUG [main] o.s.w.s.m.m.a.RequestMappingHandlerMapping - 90 mappings in 'requestMappingHandlerMapping'
+2026-05-27 21:41:37.397 DEBUG [main] o.s.w.s.h.SimpleUrlHandlerMapping - Patterns [/webjars/**, /**, /swagger-ui*/*swagger-initializer.js, /swagger-ui*/**] in 'resourceHandlerMapping'
+2026-05-27 21:41:37.407 INFO  [main] c.itheima.ball.config.SecurityConfig - 启用开发环境安全配置 - 已禁用所有安全限制
+2026-05-27 21:41:37.463 DEBUG [main] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, LogoutFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-05-27 21:41:37.568 DEBUG [main] o.s.w.s.m.m.a.RequestMappingHandlerAdapter - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2026-05-27 21:41:37.595 DEBUG [main] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - ControllerAdvice beans: 2 @ExceptionHandler, 1 ResponseBodyAdvice
+2026-05-27 21:41:37.796 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2026-05-27 21:41:37.811 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path '/'
+2026-05-27 21:41:37.826 INFO  [main] com.itheima.ball.BallApplication - Started BallApplication in 6.57 seconds (process running for 7.15)
+2026-05-27 21:41:37.901 DEBUG [main] org.hibernate.SQL - 
+    select
+        a1_0.id,
+        a1_0.password,
+        a1_0.username 
+    from
+        admin a1_0 
+    where
+        a1_0.username=?
+2026-05-27 21:41:37.903 TRACE [main] org.hibernate.orm.jdbc.bind - binding parameter (1:VARCHAR) <- [admin]
+2026-05-27 21:41:37.914 DEBUG [main] c.itheima.ball.service.CourtService - 从数据库加载场地列表
+2026-05-27 21:41:37.923 DEBUG [main] org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0.name,
+        c1_0.`status` 
+    from
+        `court` c1_0
+2026-05-27 21:41:37.933 DEBUG [main] org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        string_material sm1_0
+2026-05-27 21:41:37.941 DEBUG [main] org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        stringing_config sc1_0
+2026-05-27 21:41:37.945 DEBUG [main] org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        coaches c1_0
+2026-05-27 21:43:19.081 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-05-27 21:43:19.131 INFO  [main] com.itheima.ball.BallApplication - Starting BallApplication v0.0.1-SNAPSHOT using Java 21.0.1 with PID 7120 (D:\development\ball\target\ball-0.0.1-SNAPSHOT.jar started by mingyingplus in D:\development\ball)
+2026-05-27 21:43:19.133 DEBUG [main] com.itheima.ball.BallApplication - Running with Spring Boot v3.3.4, Spring v6.1.13
+2026-05-27 21:43:19.135 INFO  [main] com.itheima.ball.BallApplication - The following 1 profile is active: "dev"
+2026-05-27 21:43:20.088 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-27 21:43:20.151 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 53 ms. Found 11 JPA repository interfaces.
+2026-05-27 21:43:21.074 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+2026-05-27 21:43:21.093 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8082"]
+2026-05-27 21:43:21.097 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-27 21:43:21.097 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-05-27 21:43:21.143 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-27 21:43:21.144 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1959 ms
+2026-05-27 21:43:21.261 DEBUG [main] com.zaxxer.hikari.HikariConfig - Driver class com.mysql.cj.jdbc.Driver found in Thread context class loader org.springframework.boot.loader.launch.LaunchedClassLoader@1a6c5a9e
+2026-05-27 21:43:21.440 INFO  [main] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-27 21:43:21.499 INFO  [main] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-05-27 21:43:21.526 INFO  [main] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-05-27 21:43:21.886 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-27 21:43:21.907 DEBUG [main] com.zaxxer.hikari.HikariConfig - BallHikariCP - configuration:
+2026-05-27 21:43:21.910 DEBUG [main] com.zaxxer.hikari.HikariConfig - allowPoolSuspension.............false
+2026-05-27 21:43:21.910 DEBUG [main] com.zaxxer.hikari.HikariConfig - autoCommit......................true
+2026-05-27 21:43:21.910 DEBUG [main] com.zaxxer.hikari.HikariConfig - catalog.........................none
+2026-05-27 21:43:21.910 DEBUG [main] com.zaxxer.hikari.HikariConfig - connectionInitSql...............none
+2026-05-27 21:43:21.910 DEBUG [main] com.zaxxer.hikari.HikariConfig - connectionTestQuery.............none
+2026-05-27 21:43:21.911 DEBUG [main] com.zaxxer.hikari.HikariConfig - connectionTimeout...............30000
+2026-05-27 21:43:21.911 DEBUG [main] com.zaxxer.hikari.HikariConfig - dataSource......................none
+2026-05-27 21:43:21.911 DEBUG [main] com.zaxxer.hikari.HikariConfig - dataSourceClassName.............none
+2026-05-27 21:43:21.911 DEBUG [main] com.zaxxer.hikari.HikariConfig - dataSourceJNDI..................none
+2026-05-27 21:43:21.911 DEBUG [main] com.zaxxer.hikari.HikariConfig - dataSourceProperties............{password=<masked>}
+2026-05-27 21:43:21.911 DEBUG [main] com.zaxxer.hikari.HikariConfig - driverClassName................."com.mysql.cj.jdbc.Driver"
+2026-05-27 21:43:21.912 DEBUG [main] com.zaxxer.hikari.HikariConfig - exceptionOverrideClassName......none
+2026-05-27 21:43:21.912 DEBUG [main] com.zaxxer.hikari.HikariConfig - healthCheckProperties...........{}
+2026-05-27 21:43:21.912 DEBUG [main] com.zaxxer.hikari.HikariConfig - healthCheckRegistry.............none
+2026-05-27 21:43:21.912 DEBUG [main] com.zaxxer.hikari.HikariConfig - idleTimeout.....................300000
+2026-05-27 21:43:21.912 DEBUG [main] com.zaxxer.hikari.HikariConfig - initializationFailTimeout.......1
+2026-05-27 21:43:21.912 DEBUG [main] com.zaxxer.hikari.HikariConfig - isolateInternalQueries..........false
+2026-05-27 21:43:21.913 DEBUG [main] com.zaxxer.hikari.HikariConfig - jdbcUrl.........................jdbc:mysql://localhost:3306/ball_court?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+2026-05-27 21:43:21.913 DEBUG [main] com.zaxxer.hikari.HikariConfig - keepaliveTime...................0
+2026-05-27 21:43:21.913 DEBUG [main] com.zaxxer.hikari.HikariConfig - leakDetectionThreshold..........0
+2026-05-27 21:43:21.913 DEBUG [main] com.zaxxer.hikari.HikariConfig - maxLifetime.....................1800000
+2026-05-27 21:43:21.913 DEBUG [main] com.zaxxer.hikari.HikariConfig - maximumPoolSize.................20
+2026-05-27 21:43:21.913 DEBUG [main] com.zaxxer.hikari.HikariConfig - metricRegistry..................none
+2026-05-27 21:43:21.913 DEBUG [main] com.zaxxer.hikari.HikariConfig - metricsTrackerFactory...........none
+2026-05-27 21:43:21.913 DEBUG [main] com.zaxxer.hikari.HikariConfig - minimumIdle.....................5
+2026-05-27 21:43:21.913 DEBUG [main] com.zaxxer.hikari.HikariConfig - password........................<masked>
+2026-05-27 21:43:21.913 DEBUG [main] com.zaxxer.hikari.HikariConfig - poolName........................"BallHikariCP"
+2026-05-27 21:43:21.914 DEBUG [main] com.zaxxer.hikari.HikariConfig - readOnly........................false
+2026-05-27 21:43:21.914 DEBUG [main] com.zaxxer.hikari.HikariConfig - registerMbeans..................false
+2026-05-27 21:43:21.914 DEBUG [main] com.zaxxer.hikari.HikariConfig - scheduledExecutor...............none
+2026-05-27 21:43:21.914 DEBUG [main] com.zaxxer.hikari.HikariConfig - schema..........................none
+2026-05-27 21:43:21.914 DEBUG [main] com.zaxxer.hikari.HikariConfig - threadFactory...................internal
+2026-05-27 21:43:21.914 DEBUG [main] com.zaxxer.hikari.HikariConfig - transactionIsolation............default
+2026-05-27 21:43:21.914 DEBUG [main] com.zaxxer.hikari.HikariConfig - username........................"root"
+2026-05-27 21:43:21.914 DEBUG [main] com.zaxxer.hikari.HikariConfig - validationTimeout...............5000
+2026-05-27 21:43:21.914 INFO  [main] com.zaxxer.hikari.HikariDataSource - BallHikariCP - Starting...
+2026-05-27 21:43:22.024 INFO  [main] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@57839834
+2026-05-27 21:43:22.025 INFO  [main] com.zaxxer.hikari.HikariDataSource - BallHikariCP - Start completed.
+2026-05-27 21:43:22.074 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(12, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@173cfb01) replaced previous registration(org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@7e1762e6)
+2026-05-27 21:43:22.075 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(-9, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@5bccaedb) replaced previous registration(org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@67784537)
+2026-05-27 21:43:22.075 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(-3, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@17ec5e2a) replaced previous registration(org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@52290e63)
+2026-05-27 21:43:22.075 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(4003, org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@6c2dd88b) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@49d979c4)
+2026-05-27 21:43:22.075 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(4001, org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@3cb173db) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@26712838)
+2026-05-27 21:43:22.075 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(4002, org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@249a45fd) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@268f0ff3)
+2026-05-27 21:43:22.075 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(2004, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@11978f52) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@3e0855b0)
+2026-05-27 21:43:22.076 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(2005, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@484b5a21) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@16e5344c)
+2026-05-27 21:43:22.076 DEBUG [main] o.h.t.d.sql.spi.DdlTypeRegistry - addDescriptor(2011, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@3ba5c4dd) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@47fca3cc)
+2026-05-27 21:43:22.132 DEBUG [BallHikariCP housekeeper] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - Before cleanup stats (total=1, active=0, idle=1, waiting=0)
+2026-05-27 21:43:22.133 DEBUG [BallHikariCP housekeeper] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - After cleanup  stats (total=1, active=0, idle=1, waiting=0)
+2026-05-27 21:43:22.136 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@64bb910a
+2026-05-27 21:43:22.179 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - After adding stats (total=2, active=0, idle=2, waiting=0)
+2026-05-27 21:43:22.182 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@25869b31
+2026-05-27 21:43:22.227 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - After adding stats (total=3, active=0, idle=3, waiting=0)
+2026-05-27 21:43:22.229 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@1469df39
+2026-05-27 21:43:22.273 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - After adding stats (total=4, active=0, idle=4, waiting=0)
+2026-05-27 21:43:22.276 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@45a9647e
+2026-05-27 21:43:22.319 DEBUG [BallHikariCP connection adder] com.zaxxer.hikari.pool.HikariPool - BallHikariCP - After adding stats (total=5, active=0, idle=5, waiting=0)
+2026-05-27 21:43:22.784 INFO  [main] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-27 21:43:22.813 DEBUG [main] org.hibernate.SQL - 
+    alter table booking 
+       modify column discount_rate tinyint default 100 not null
+2026-05-27 21:43:22.823 DEBUG [main] org.hibernate.SQL - 
+    alter table booking 
+       modify column payment_status tinyint default 0 not null
+2026-05-27 21:43:22.831 DEBUG [main] org.hibernate.SQL - 
+    alter table booking 
+       modify column booking_status tinyint default 0 not null
+2026-05-27 21:43:22.841 DEBUG [main] org.hibernate.SQL - 
+    alter table coaches 
+       modify column bio TEXT
+2026-05-27 21:43:22.850 DEBUG [main] org.hibernate.SQL - 
+    alter table coaches 
+       modify column status tinyint default 0 not null
+2026-05-27 21:43:22.860 DEBUG [main] org.hibernate.SQL - 
+    alter table `court` 
+       modify column `status` tinyint default 0 not null
+2026-05-27 21:43:22.869 DEBUG [main] org.hibernate.SQL - 
+    alter table squad_match 
+       modify column joined_slots tinyint default 0 not null
+2026-05-27 21:43:22.877 DEBUG [main] org.hibernate.SQL - 
+    alter table squad_match 
+       modify column level tinyint default 1 not null
+2026-05-27 21:43:22.884 DEBUG [main] org.hibernate.SQL - 
+    alter table squad_match 
+       modify column status tinyint default 0 not null
+2026-05-27 21:43:22.890 DEBUG [main] org.hibernate.SQL - 
+    alter table squad_match 
+       modify column total_slots tinyint default 4 not null
+2026-05-27 21:43:22.900 DEBUG [main] org.hibernate.SQL - 
+    alter table stringing_config 
+       modify column config_value TEXT
+2026-05-27 21:43:22.907 DEBUG [main] org.hibernate.SQL - 
+    alter table stringing_order 
+       modify column admin_notes TEXT
+2026-05-27 21:43:22.915 DEBUG [main] org.hibernate.SQL - 
+    alter table stringing_order 
+       modify column delivery_address TEXT
+2026-05-27 21:43:22.924 DEBUG [main] org.hibernate.SQL - 
+    alter table stringing_order 
+       modify column user_notes TEXT
+2026-05-27 21:43:22.934 DEBUG [main] org.hibernate.SQL - 
+    alter table users 
+       modify column gender tinyint default 0
+2026-05-27 21:43:22.947 DEBUG [main] org.hibernate.SQL - 
+    alter table users 
+       modify column member_discount tinyint default 100
+2026-05-27 21:43:22.957 DEBUG [main] org.hibernate.SQL - 
+    alter table users 
+       modify column member_level tinyint default 0
+2026-05-27 21:43:22.967 DEBUG [main] org.hibernate.SQL - 
+    alter table users 
+       modify column member_status tinyint default 0
+2026-05-27 21:43:22.977 DEBUG [main] org.hibernate.SQL - 
+    alter table users 
+       modify column status tinyint default 0
+2026-05-27 21:43:23.005 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-27 21:43:23.392 INFO  [main] o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-05-27 21:43:24.286 WARN  [main] o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 30400caf-b7bc-437a-a001-7a73a9b3a4f0
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-05-27 21:43:24.305 INFO  [main] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-05-27 21:43:24.440 DEBUG [main] o.s.w.s.s.s.WebSocketHandlerMapping - Patterns [/ws/matchmaking] in 'webSocketHandlerMapping'
+2026-05-27 21:43:24.472 INFO  [main] o.s.b.a.w.s.WelcomePageHandlerMapping - Adding welcome page template: index
+2026-05-27 21:43:24.587 DEBUG [main] o.s.w.s.m.m.a.RequestMappingHandlerMapping - 90 mappings in 'requestMappingHandlerMapping'
+2026-05-27 21:43:24.705 DEBUG [main] o.s.w.s.h.SimpleUrlHandlerMapping - Patterns [/webjars/**, /**, /swagger-ui*/*swagger-initializer.js, /swagger-ui*/**] in 'resourceHandlerMapping'
+2026-05-27 21:43:24.713 INFO  [main] c.itheima.ball.config.SecurityConfig - 启用开发环境安全配置 - 已禁用所有安全限制
+2026-05-27 21:43:24.773 DEBUG [main] o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, LogoutFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-05-27 21:43:24.916 DEBUG [main] o.s.w.s.m.m.a.RequestMappingHandlerAdapter - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2026-05-27 21:43:24.947 DEBUG [main] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - ControllerAdvice beans: 2 @ExceptionHandler, 1 ResponseBodyAdvice
+2026-05-27 21:43:25.153 INFO  [main] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8082"]
+2026-05-27 21:43:25.168 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path '/'
+2026-05-27 21:43:25.180 INFO  [main] com.itheima.ball.BallApplication - Started BallApplication in 6.349 seconds (process running for 6.88)
+2026-05-27 21:43:25.244 DEBUG [main] org.hibernate.SQL - 
+    select
+        a1_0.id,
+        a1_0.password,
+        a1_0.username 
+    from
+        admin a1_0 
+    where
+        a1_0.username=?
+2026-05-27 21:43:25.245 TRACE [main] org.hibernate.orm.jdbc.bind - binding parameter (1:VARCHAR) <- [admin]
+2026-05-27 21:43:25.254 DEBUG [main] c.itheima.ball.service.CourtService - 从数据库加载场地列表
+2026-05-27 21:43:25.262 DEBUG [main] org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0.name,
+        c1_0.`status` 
+    from
+        `court` c1_0
+2026-05-27 21:43:25.270 DEBUG [main] org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        string_material sm1_0
+2026-05-27 21:43:25.273 DEBUG [main] org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        stringing_config sc1_0
+2026-05-27 21:43:25.276 DEBUG [main] org.hibernate.SQL - 
+    select
+        count(*) 
+    from
+        coaches c1_0

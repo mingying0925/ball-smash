@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>羽林·Smash 战术指挥中心 - 用户管理</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="/webjars/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 自定义CSS -->
+    <link href="/css/variables.css" rel="stylesheet">
+    <link href="/css/global.css" rel="stylesheet">
+    <!-- jQuery -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <style>
+        /* 赛博Toast提示 */
+        .cyber-toast {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        .cyber-toast.success {
+            background: rgba(10, 26, 5, 0.92);
+            border: 1px solid rgba(204, 255, 0, 0.4);
+            color: #ccff00;
+            text-shadow: 0 0 8px rgba(204, 255, 0, 0.3);
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.1), 0 8px 32px rgba(0,0,0,0.4);
+        }
+        .cyber-toast.error {
+            background: rgba(26, 5, 5, 0.92);
+            border: 1px solid rgba(255, 51, 102, 0.4);
+            color: #ff3366;
+            text-shadow: 0 0 8px rgba(255, 51, 102, 0.3);
+            box-shadow: 0 0 20px rgba(255, 51, 102, 0.1), 0 8px 32px rgba(0,0,0,0.4);
+        }
+        .cyber-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* 页面标题 */
+        .page-title {
+            margin-bottom: var(--spacing-xl);
+            color: var(--text-primary);
+            font-weight: var(--font-weight-bold);
+        }
+        
+        /* 筛选区域 */
+        .filter-section {
+            background-color: var(--bg-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-xl);
+            margin-bottom: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* 表格样式优化 */
+        .table-container {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .table th {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-weight: var(--font-weight-semibold);
+        }
+        
+        .table-hover tbody tr:hover {
+            background-color: var(--bg-secondary);
+        }
+        
+        /* 状态标签 */
+        .status-badge {
+            padding: 0.35em 0.75em;
+            border-radius: var(--radius-full);
+            font-size: 0.875em;
+            font-weight: var(--font-weight-semibold);
+        }
+        
+        .status-active {
+            background: rgba(204, 255, 0, 0.1);
+            color: #ccff00;
+        }
+        
+        .status-inactive {
+            background: rgba(255, 51, 102, 0.1);
+            color: #ff3366;
+        }
+        
+        /* 分页区域 */
+        .pagination-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: transparent;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* 操作按钮 */
+        .btn-small {
+            padding: 0.25rem 0.75rem;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/index">羽林·Smash 战术指挥中心</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/index">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/courts">场地管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/bookings">预约管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/stringing-admin">穿线服务管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/coaches-admin">教练管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/users">用户管理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout">退出登录</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- 页面标题 -->
+        <h1 class="page-title">用户管理</h1>
+        
+        <!-- 筛选区域 -->
+        <div class="filter-section">
+            <form id="filterForm" class="row g-3">
+                <div class="col-md-2">
+                    <label for="status" class="form-label">用户状态</label>
+                    <select id="status" name="status" class="form-select">
+                        <option value="">全部状态</option>
+                        <option value="0">正常</option>
+                        <option value="1">禁用</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="memberLevel" class="form-label">会员等级</label>
+                    <select id="memberLevel" name="memberLevel" class="form-select">
+                        <option value="">全部等级</option>
+                        <option value="0">普通用户</option>
+                        <option value="1">会员用户</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label for="memberStatus" class="form-label">会员状态</label>
+                    <select id="memberStatus" name="memberStatus" class="form-select">
+                        <option value="">全部状态</option>
+                        <option value="0">非会员</option>
+                        <option value="1">正常</option>
+                        <option value="2">已过期</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="startDate" class="form-label">注册开始时间</label>
+                    <input type="datetime-local" id="startDate" name="startDate" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label for="endDate" class="form-label">注册结束时间</label>
+                    <input type="datetime-local" id="endDate" name="endDate" class="form-control">
+                </div>
+                <div class="col-md-12">
+                    <button type="button" id="searchBtn" class="btn btn-primary me-2">搜索</button>
+                    <button type="button" id="resetBtn" class="btn btn-secondary">重置</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- 表格区域 -->
+        <div class="table-container">
+            <table class="table table-hover table-striped">
+                <thead>
+                    <tr>
+                        <th>用户ID</th>
+                        <th>用户名</th>
+                        <th>注册时间</th>
+                        <th>邮箱</th>
+                        <th>手机号</th>
+                        <th>会员等级</th>
+                        <th>会员状态</th>
+                        <th>会员有效期</th>
+                        <th>折扣率</th>
+                        <th>预约次数</th>
+                        <th>用户状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody">
+                    <!-- 用户数据将通过JavaScript动态加载 -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- 分页区域 -->
+        <div class="pagination-section">
+            <div class="page-info">
+                <span id="pageInfo">显示 0-0 条，共 0 条</span>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="me-3">
+                    <label for="pageSize" class="form-label mb-0 me-2">每页条数:</label>
+                    <select id="pageSize" class="form-select form-select-sm" style="width: auto;">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+                <nav aria-label="Page navigation">
+                    <ul id="pagination" class="pagination mb-0">
+                        <!-- 分页按钮将通过JavaScript动态生成 -->
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- 会员状态管理模态框 -->
+    <div class="modal fade" id="statusModal" tabindex="-1" aria-labelledby="statusModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="statusModalLabel">会员状态管理</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="statusForm">
+                        <input type="hidden" id="statusUserId" name="userId">
+                        <div class="mb-3">
+                            <label for="memberStatus" class="form-label">会员状态</label>
+                            <select class="form-select" id="memberStatusSelect" name="memberStatus" required>
+                                <option value="1">正常</option>
+                                <option value="2">已过期</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="statusReason" class="form-label">操作原因</label>
+                            <textarea class="form-control" id="statusReason" name="reason" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="submitStatusForm()">确认修改</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentPage = 0;
+        let pageSize = 10;
+        
+        // 页面加载完成后初始化
+        $(document).ready(function() {
+            loadUsers();
+            
+            // 搜索按钮点击事件
+            $('#searchBtn').click(function() {
+                currentPage = 0;
+                loadUsers();
+            });
+            
+            // 重置按钮点击事件
+            $('#resetBtn').click(function() {
+                $('#filterForm')[0].reset();
+                currentPage = 0;
+                loadUsers();
+            });
+            
+            // 每页条数变化事件
+            $('#pageSize').change(function() {
+                pageSize = parseInt($(this).val());
+                currentPage = 0;
+                loadUsers();
+            });
+        });
+        
+        // 加载用户列表
+        function loadUsers() {
+            // 获取筛选条件
+            const status = $('#status').val() || null;
+            const startDate = $('#startDate').val() ? new Date($('#startDate').val()).toISOString() : null;
+            const endDate = $('#endDate').val() ? new Date($('#endDate').val()).toISOString() : null;
+            
+            // 发送AJAX请求
+            $.ajax({
+                url: '/api/admin/users',
+                type: 'GET',
+                data: {
+                    page: currentPage,
+                    size: pageSize,
+                    status: status,
+                    startDate: startDate,
+                    endDate: endDate
+                },
+                success: function(response) {
+                    if (response.success) {
+                        renderUserTable(response.data.content);
+                        renderPagination(response.data);
+                        updatePageInfo(response.data);
+                    } else {
+                        showCyberToast('加载用户列表失败: ' + response.message, 'error');
+                    }
+                },
+                error: function() {
+                    showCyberToast('加载用户列表失败，请稍后重试', 'error');
+                }
+            });
+        }
+        
+        // 渲染用户表格
+        function renderUserTable(users) {
+            const tbody = $('#userTableBody');
+            tbody.empty();
+            
+            if (users.length === 0) {
+                tbody.append('<tr><td colspan="12" class="text-center">暂无用户数据</td></tr>');
+                return;
+            }
+            
+            users.forEach(function(user) {
+                // 用户状态标签
+                const userStatusBadge = user.status === 0 ? 
+                    '<span class="status-badge status-active">正常</span>' : 
+                    '<span class="status-badge status-inactive">禁用</span>';
+                
+                // 会员等级
+                const memberLevel = user.memberLevel === 0 ? '普通用户' : '会员用户';
+                
+                // 会员状态标签
+                let memberStatusBadge = '';
+                if (user.memberStatus === 0) {
+                    memberStatusBadge = '<span class="status-badge bg-secondary">非会员</span>';
+                } else if (user.memberStatus === 1) {
+                    memberStatusBadge = '<span class="status-badge bg-success">正常</span>';
+                } else if (user.memberStatus === 2) {
+                    memberStatusBadge = '<span class="status-badge bg-warning">已过期</span>';
+                }
+                
+                // 会员有效期
+                let memberValidity = '-';
+                if (user.memberStartTime && user.memberEndTime) {
+                    memberValidity = formatDate(user.memberStartTime) + ' 至 ' + formatDate(user.memberEndTime);
+                }
+                
+                // 折扣率
+                const discountRate = user.memberDiscount + '%';
+                
+                // 操作按钮
+                let userActionBtn = user.status === 0 ? 
+                    '<button class="btn btn-small btn-danger me-1" onclick="changeUserStatus(' + user.id + ', 1)">禁用</button>' : 
+                    '<button class="btn btn-small btn-success me-1" onclick="changeUserStatus(' + user.id + ', 0)">启用</button>';
+                
+                // 会员操作按钮
+                let memberActionBtn = '';
+                if (user.memberLevel === 0) {
+                    memberActionBtn = '<button class="btn btn-small btn-primary me-1" onclick="upgradeToMember(' + user.id + ')">升级会员</button>';
+                } else {
+                    memberActionBtn = '<button class="btn btn-small btn-info me-1" onclick="showStatusModal(' + user.id + ')">状态管理</button>';
+                }
+                
+                const row = `
+                    <tr>
+                        <td>${user.id}</td>
+                        <td>${user.username}</td>
+                        <td>${formatDateTime(user.createdAt)}</td>
+                        <td>${user.email || '-'}</td>
+                        <td>${user.phone}</td>
+                        <td>${memberLevel}</td>
+                        <td>${memberStatusBadge}</td>
+                        <td>${memberValidity}</td>
+                        <td>${discountRate}</td>
+                        <td>${user.bookingCount}</td>
+                        <td>${userStatusBadge}</td>
+                        <td>
+                            ${memberActionBtn}
+                            ${userActionBtn}
+                        </td>
+                    </tr>
+                `;
+                
+                tbody.append(row);
+            });
+        }
+        
+        // 渲染分页控件
+        function renderPagination(pageInfo) {
+            const pagination = $('#pagination');
+            pagination.empty();
+            
+            // 上一页按钮
+            const prevBtn = `
+                <li class="page-item ${currentPage === 0 ? 'disabled' : ''}">
+                    <button class="page-link" onclick="goToPage(${currentPage - 1})" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                    </button>
+                </li>
+            `;
+            pagination.append(prevBtn);
+            
+            // 页码按钮
+            const totalPages = pageInfo.totalPages;
+            let startPage = Math.max(0, currentPage - 2);
+            let endPage = Math.min(totalPages - 1, currentPage + 2);
+            
+            if (endPage - startPage < 4) {
+                if (startPage === 0) {
+                    endPage = Math.min(totalPages - 1, startPage + 4);
+                } else if (endPage === totalPages - 1) {
+                    startPage = Math.max(0, endPage - 4);
+                }
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                const pageBtn = `
+                    <li class="page-item ${i === currentPage ? 'active' : ''}">
+                        <button class="page-link" onclick="goToPage(${i})">${i + 1}</button>
+                    </li>
+                `;
+                pagination.append(pageBtn);
+            }
+            
+            // 下一页按钮
+            const nextBtn = `
+                <li class="page-item ${currentPage === totalPages - 1 ? 'disabled' : ''}">
+                    <button class="page-link" onclick="goToPage(${currentPage + 1})" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                    </button>
+                </li>
+            `;
+            pagination.append(nextBtn);
+        }
+        
+        // 跳转到指定页码
+        function goToPage(page) {
+            currentPage = page;
+            loadUsers();
+        }
+        
+        // 更新页面信息
+        function updatePageInfo(pageInfo) {
+            const start = pageInfo.number * pageInfo.size + 1;
+            const end = Math.min((pageInfo.number + 1) * pageInfo.size, pageInfo.totalElements);
+            const total = pageInfo.totalElements;
+            
+            $('#pageInfo').text(`显示 ${start}-${end} 条，共 ${total} 条`);
+        }
+        
+        // 更新用户状态
+        function changeUserStatus(userId, status) {
+            const statusText = status === 0 ? '启用' : '禁用';
+            if (confirm(`确定要${statusText}该用户吗？`)) {
+                $.ajax({
+                    url: `/api/admin/users/${userId}/status`,
+                    type: 'POST',
+                    data: { status: status },
+                    success: function(response) {
+                        if (response.success) {
+                            loadUsers();
+                            showCyberToast('用户已成功' + statusText, 'success');
+                        } else {
+                            showCyberToast('操作失败: ' + response.message, 'error');
+                        }
+                    },
+                    error: function() {
+                        showCyberToast('操作失败，请稍后重试', 'error');
+                    }
+                });
+            }
+        }
+        
+        // 格式化日期时间
+        function formatDateTime(dateTimeStr) {
+            const date = new Date(dateTimeStr);
+            return date.toLocaleString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+        
+        // 格式化日期（只显示年月日）
+        function formatDate(dateTimeStr) {
+            const date = new Date(dateTimeStr);
+            return date.toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            });
+        }
+        
+        function upgradeToMember(userId) {
+            if (confirm('确定将该用户升级为会员吗？享受全场 8 折优惠。')) {
+                $.ajax({
+                    url: `/api/admin/users/${userId}/upgrade-to-member`,
+                    type: 'POST',
+                    success: function(response) {
+                        if (response.success) {
+                            loadUsers();
+                            showCyberToast('用户已成功升级为会员', 'success');
+                        } else {
+                            showCyberToast('升级失败: ' + response.message, 'error');
+                        }
+                    },
+                    error: function() {
+                        showCyberToast('升级失败，请稍后重试', 'error');
+                    }
+                });
+            }
+        }
+
+        // 赛博风格 Toast 提示
+        function showCyberToast(message, type) {
+            const existing = document.querySelector('.cyber-toast');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.className = 'cyber-toast ' + type;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.add('show');
+            });
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+        
+        // 显示会员状态管理模态框
+        function showStatusModal(userId) {
+            $('#statusUserId').val(userId);
+            $('#statusForm')[0].reset();
+            $('#statusModal').modal('show');
+        }
+
+        function submitStatusForm() {
+            const formData = {
+                userId: $('#statusUserId').val(),
+                memberStatus: $('#memberStatusSelect').val(),
+                reason: $('#statusReason').val()
+            };
+            
+            $.ajax({
+                url: `/api/admin/users/${formData.userId}/member-status`,
+                type: 'POST',
+                data: {
+                    memberStatus: formData.memberStatus,
+                    reason: formData.reason
+                },
+                success: function(response) {
+                    if (response.success) {
+                        $('#statusModal').modal('hide');
+                        loadUsers();
+                        showCyberToast('会员状态已成功更新', 'success');
+                    } else {
+                        showCyberToast('更新失败: ' + response.message, 'error');
+                    }
+                },
+                error: function() {
+                    showCyberToast('更新失败，请稍后重试', 'error');
+                }
+            });
+        }
+
+    </script>
+</body>
+</html>
