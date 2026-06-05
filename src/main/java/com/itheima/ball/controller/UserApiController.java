@@ -1,6 +1,10 @@
 package com.itheima.ball.controller;
 
 import com.itheima.ball.common.ApiResponse;
+import com.itheima.ball.common.Constants;
+import com.itheima.ball.dto.BookingDTO;
+import com.itheima.ball.dto.CourtDTO;
+import com.itheima.ball.dto.UserDTO;
 import com.itheima.ball.entity.Booking;
 import com.itheima.ball.entity.Court;
 import com.itheima.ball.entity.User;
@@ -9,17 +13,30 @@ import com.itheima.ball.repository.BookingRepository;
 import com.itheima.ball.repository.MemberUpgradeRecordRepository;
 import com.itheima.ball.repository.StringingOrderRepository;
 import com.itheima.ball.repository.UserRepository;
+import com.itheima.ball.security.AuthContext;
+import com.itheima.ball.security.JwtUtils;
+import com.itheima.ball.security.RedisBlacklistService;
 import com.itheima.ball.service.BookingService;
 import com.itheima.ball.service.CourtService;
+import com.itheima.ball.service.DevOpsGuardService;
 import com.itheima.ball.service.MemberService;
 import com.itheima.ball.service.UserService;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.Authentication;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -28,127 +45,95 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/user")
+@RequiredArgsConstructor
 public class UserApiController {
 
-    private static final int MAX_BOOKING_DAYS = 7;
-    private static final int CANCEL_HOURS_BEFORE = 2;
-
-    @Autowired
-    private UserService userService;
-
-    @Autowired
-    private CourtService courtService;
-
-    @Autowired
-    private BookingService bookingService;
-
-    @Autowired
-    private MemberService memberService;
-
-    @Autowired
-    private BookingRepository bookingRepository;
-
-    @Autowired
-    private UserRepository userRepository;
-
-    @Autowired
-    private MemberUpgradeRecordRepository memberUpgradeRecordRepository;
-
-    @Autowired
-    private StringingOrderRepository stringingOrderRepository;
-
-    @Value("${spring.profiles.active:prod}")
-    private String activeProfile;
+    private final UserService userService;
+    private final CourtService courtService;
+    private final BookingService bookingService;
+    private final MemberService memberService;
+    private final DevOpsGuardService devOpsGuardService;
+    private final BookingRepository bookingRepository;
+    private final UserRepository userRepository;
+    private final MemberUpgradeRecordRepository memberUpgradeRecordRepository;
+    private final StringingOrderRepository stringingOrderRepository;
+    private final JwtUtils jwtUtils;
+    private final RedisBlacklistService redisBlacklistService;
 
     @PostMapping("/register")
-    public ApiResponse<Map<String, Object>> register(@Valid @RequestBody final User user) {
-        try {
-            User savedUser = userService.register(user);
-            Map<String, Object> data = new HashMap<>();
-            data.put("id", savedUser.getId());
-            data.put("username", savedUser.getUsername());
-            return ApiResponse.success(data, "注册成功");
-        } catch (BusinessException e) {
-            return ApiResponse.fail(e.getMessage());
-        }
+    public ApiResponse<UserDTO> register(@Valid @RequestBody final User user) {
+        User savedUser = userService.register(user);
+        return ApiResponse.success(UserDTO.fromEntity(savedUser), "注册成功");
     }
 
     @PostMapping("/login")
-    public ApiResponse<Map<String, Object>> login(
-            @RequestBody final Map<String, String> request,
-            final HttpSession session) {
-        try {
-            String username = request.get("username");
-            String password = request.get("password");
-            User user = userService.login(username, password);
+    public ApiResponse<Map<String, Object>> login(@RequestBody final Map<String, String> request) {
+        String username = request.get("username");
+        String password = request.get("password");
+        User user = userService.login(username, password);
 
-            session.setAttribute("userId", user.getId());
-            session.setAttribute("user", user.getUsername());
-            session.setMaxInactiveInterval(7 * 24 * 60 * 60);
+        String token = jwtUtils.generateToken(
+                String.valueOf(user.getId()),
+                JwtUtils.ROLE_USER,
+                JwtUtils.TYPE_USER);
 
-            Map<String, Object> data = buildUserData(user);
-            return ApiResponse.success(data, "登录成功");
-        } catch (BusinessException e) {
-            return ApiResponse.badRequest(e.getMessage());
-        }
+        Map<String, Object> data = new HashMap<>();
+        data.put("token", token);
+        data.put("user", UserDTO.fromEntity(user));
+        return ApiResponse.success(data, "登录成功");
     }
 
+    /**
+     * 用户登出：将当前 token 加入 Redis 黑名单.
+     * <p>无需 Authentication — 即便 token 已失效也允许调用，确保用户可强制登出.
+     * 黑名单 TTL 与 token 剩余寿命对齐，过期后 Redis 自动清理.</p>
+     */
     @PostMapping("/logout")
-    public ApiResponse<Void> logout(final HttpSession session) {
-        session.invalidate();
+    public ApiResponse<Void> logout(final HttpServletRequest request) {
+        String token = jwtUtils.extractTokenFromRequest(request);
+        if (token != null) {
+            long remaining = jwtUtils.getRemainingTimeMillis(token);
+            redisBlacklistService.addToBlacklist(token, remaining);
+        }
         return ApiResponse.success(null, "退出成功");
     }
 
     @GetMapping("/info")
-    public ApiResponse<Map<String, Object>> getUserInfo(final HttpSession session) {
-        Long userId = (Long) session.getAttribute("userId");
+    public ApiResponse<UserDTO> getUserInfo(final Authentication authentication) {
+        Long userId = AuthContext.extractUserId(authentication);
         if (userId == null) {
-            return ApiResponse.fail(401, "请先登录");
+            return ApiResponse.unauthorized("请先登录");
         }
-        try {
-            User user = userService.getUserById(userId);
-            Map<String, Object> data = buildUserData(user);
-            return ApiResponse.success(data, "获取成功");
-        } catch (BusinessException e) {
-            return ApiResponse.fail(e.getMessage());
-        }
+        User user = userService.getUserById(userId);
+        return ApiResponse.success(UserDTO.fromEntity(user), "获取成功");
     }
 
     @PutMapping("/info")
-    public ApiResponse<Map<String, Object>> updateUserInfo(
+    public ApiResponse<UserDTO> updateUserInfo(
             @RequestBody final User updatedUser,
-            final HttpSession session) {
-        Long userId = (Long) session.getAttribute("userId");
+            final Authentication authentication) {
+        Long userId = AuthContext.extractUserId(authentication);
         if (userId == null) {
-            return ApiResponse.fail(401, "请先登录");
+            return ApiResponse.unauthorized("请先登录");
         }
-        try {
-            User user = userService.updateUser(userId, updatedUser);
-            Map<String, Object> data = buildUserData(user);
-            return ApiResponse.success(data, "更新成功");
-        } catch (BusinessException e) {
-            return ApiResponse.fail(e.getMessage());
-        }
+        return ApiResponse.success(UserDTO.fromEntity(userService.updateUser(userId, updatedUser)), "更新成功");
     }
 
     @PutMapping("/password")
     public ApiResponse<Void> changePassword(
             @RequestBody final Map<String, String> request,
-            final HttpSession session) {
-        Long userId = (Long) session.getAttribute("userId");
+            final Authentication authentication) {
+        Long userId = AuthContext.extractUserId(authentication);
         if (userId == null) {
-            return ApiResponse.fail(401, "请先登录");
+            return ApiResponse.unauthorized("请先登录");
         }
-        try {
-            String oldPassword = request.get("oldPassword");
-            String newPassword = request.get("newPassword");
-            userService.changePassword(userId, oldPassword, newPassword);
-            return ApiResponse.success(null, "密码修改成功");
-        } catch (BusinessException e) {
-            return ApiResponse.fail(e.getMessage());
-        }
+        String oldPassword = request.get("oldPassword");
+        String newPassword = request.get("newPassword");
+        userService.changePassword(userId, oldPassword, newPassword);
+        return ApiResponse.success(null, "密码修改成功");
     }
 
     @GetMapping("/check-username")
@@ -164,10 +149,11 @@ public class UserApiController {
     }
 
     @GetMapping("/courts")
-    public ApiResponse<List<Court>> getAvailableCourts() {
+    public ApiResponse<List<CourtDTO>> getAvailableCourts() {
         List<Court> courts = courtService.getAllCourts();
-        List<Court> availableCourts = courts.stream()
+        List<CourtDTO> availableCourts = courts.stream()
                 .filter(c -> c.getStatus() == 0)
+                .map(CourtDTO::fromEntity)
                 .toList();
         return ApiResponse.success(availableCourts, "获取场地列表成功");
     }
@@ -176,13 +162,13 @@ public class UserApiController {
     public ApiResponse<Map<String, Object>> getCourtStatus(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate date) {
         LocalDate today = LocalDate.now();
-        LocalDate maxDate = today.plusDays(MAX_BOOKING_DAYS);
+        LocalDate maxDate = today.plusDays(Constants.MAX_BOOKING_DAYS);
         if (date.isBefore(today) || date.isAfter(maxDate)) {
             return ApiResponse.fail("只能查看今天到未来7天的场地状态");
         }
 
-        List<Court> courts = courtService.getAllCourts();
-        List<Booking> bookings = bookingService.getBookingsByDate(date);
+        List<CourtDTO> courts = CourtDTO.fromEntities(courtService.getAllCourts());
+        List<BookingDTO> bookings = BookingDTO.fromEntities(bookingService.getBookingsByDate(date));
 
         Map<String, Object> data = new HashMap<>();
         data.put("date", date);
@@ -198,85 +184,76 @@ public class UserApiController {
         LocalDate today = LocalDate.now();
         Map<String, Object> data = new HashMap<>();
         data.put("startDate", today);
-        data.put("endDate", today.plusDays(MAX_BOOKING_DAYS));
-        data.put("dates", generateDateList(today, MAX_BOOKING_DAYS));
+        data.put("endDate", today.plusDays(Constants.MAX_BOOKING_DAYS));
+        data.put("dates", generateDateList(today, Constants.MAX_BOOKING_DAYS));
         return ApiResponse.success(data, "获取可预约日期成功");
     }
 
     @PostMapping("/bookings")
-    public ApiResponse<Booking> createBooking(
+    public ApiResponse<BookingDTO> createBooking(
             @Valid @RequestBody final Booking booking,
-            final HttpSession session) {
-        Long userId = (Long) session.getAttribute("userId");
+            final Authentication authentication) {
+        Long userId = AuthContext.extractUserId(authentication);
         if (userId == null) {
-            return ApiResponse.fail(401, "请先登录");
+            return ApiResponse.unauthorized("请先登录");
         }
 
-        try {
-            validateBooking(booking, userId);
+        validateBooking(booking, userId);
 
-            booking.setUserId(userId);
-            booking.setStatus(0);
+        booking.setUserId(userId);
+        booking.setStatus(0);
 
-            Booking savedBooking = bookingService.addBooking(booking);
+        Booking savedBooking = bookingService.addBooking(booking);
 
-            memberService.incrementBookingCount(userId);
+        memberService.incrementBookingCount(userId);
 
-            return ApiResponse.success(savedBooking, "预约成功");
-        } catch (BusinessException e) {
-            return ApiResponse.fail(e.getMessage());
-        } catch (Exception e) {
-            return ApiResponse.fail("预约失败：" + e.getMessage());
-        }
+        return ApiResponse.success(BookingDTO.fromEntity(savedBooking), "预约成功");
     }
 
     @DeleteMapping("/bookings/{id}")
     public ApiResponse<Void> cancelBooking(
             @PathVariable final Long id,
-            final HttpSession session) {
-        Long userId = (Long) session.getAttribute("userId");
+            final Authentication authentication) {
+        Long userId = AuthContext.extractUserId(authentication);
         if (userId == null) {
-            return ApiResponse.fail(401, "请先登录");
+            return ApiResponse.unauthorized("请先登录");
         }
 
-        try {
-            Booking booking = bookingService.getBookingById(id);
+        Booking booking = bookingService.getBookingById(id);
 
-            if (!userId.equals(booking.getUserId())) {
-                return ApiResponse.fail("只能取消自己的预约");
-            }
-
-            validateCancelTime(booking);
-
-            booking.setStatus(1);
-            bookingService.updateBooking(id, booking);
-
-            return ApiResponse.success(null, "取消预约成功");
-        } catch (BusinessException e) {
-            return ApiResponse.fail(e.getMessage());
+        if (!userId.equals(booking.getUserId())) {
+            return ApiResponse.fail("只能取消自己的预约");
         }
+
+        validateCancelTime(booking);
+
+        booking.setStatus(1);
+        bookingService.updateBooking(id, booking);
+
+        return ApiResponse.success(null, "取消预约成功");
     }
 
     @GetMapping("/bookings")
     public ApiResponse<Map<String, Object>> getMyBookings(
             @RequestParam(required = false) final String status,
-            final HttpSession session) {
-        Long userId = (Long) session.getAttribute("userId");
+            final Authentication authentication) {
+        Long userId = AuthContext.extractUserId(authentication);
         if (userId == null) {
-            return ApiResponse.fail(401, "请先登录");
+            return ApiResponse.unauthorized("请先登录");
         }
 
         LocalDate today = LocalDate.now();
         Map<String, Object> data = new HashMap<>();
 
-        List<Booking> upcoming = bookingRepository
-                .findByUserIdAndDateGreaterThanEqualAndStatusOrderByDateAscTimeSlotAsc(userId, today, 0);
+        List<BookingDTO> upcoming = BookingDTO.fromEntities(
+                bookingRepository.findByUserIdAndDateGreaterThanEqualAndStatusOrderByDateAscTimeSlotAsc(
+                        userId, today, 0));
 
-        List<Booking> history = bookingRepository
-                .findByUserIdAndDateLessThanOrderByDateDescCreatedAtDesc(userId, today);
+        List<BookingDTO> history = BookingDTO.fromEntities(
+                bookingRepository.findByUserIdAndDateLessThanOrderByDateDescCreatedAtDesc(userId, today));
 
-        List<Booking> cancelled = bookingRepository
-                .findByUserIdAndStatusOrderByDateDescCreatedAtDesc(userId, 1);
+        List<BookingDTO> cancelled = BookingDTO.fromEntities(
+                bookingRepository.findByUserIdAndStatusOrderByDateDescCreatedAtDesc(userId, 1));
 
         data.put("upcoming", upcoming);
         data.put("history", history);
@@ -288,49 +265,36 @@ public class UserApiController {
     @GetMapping("/bookings/{id}")
     public ApiResponse<Map<String, Object>> getBookingDetail(
             @PathVariable final Long id,
-            final HttpSession session) {
-        Long userId = (Long) session.getAttribute("userId");
+            final Authentication authentication) {
+        Long userId = AuthContext.extractUserId(authentication);
         if (userId == null) {
-            return ApiResponse.fail(401, "请先登录");
+            return ApiResponse.unauthorized("请先登录");
         }
 
-        try {
-            Booking booking = bookingService.getBookingById(id);
+        Booking booking = bookingService.getBookingById(id);
 
-            if (!userId.equals(booking.getUserId())) {
-                return ApiResponse.fail("只能查看自己的预约");
-            }
-
-            Court court = courtService.getAllCourts().stream()
-                    .filter(c -> c.getId().equals(booking.getCourtId()))
-                    .findFirst()
-                    .orElse(null);
-
-            Map<String, Object> data = new HashMap<>();
-            data.put("booking", booking);
-            data.put("court", court);
-            data.put("canCancel", canCancelBooking(booking));
-
-            return ApiResponse.success(data, "获取预约详情成功");
-        } catch (BusinessException e) {
-            return ApiResponse.fail(e.getMessage());
+        if (!userId.equals(booking.getUserId())) {
+            return ApiResponse.fail("只能查看自己的预约");
         }
+
+        Court court = courtService.getAllCourts().stream()
+                .filter(c -> c.getId().equals(booking.getCourtId()))
+                .findFirst()
+                .orElse(null);
+
+        Map<String, Object> data = new HashMap<>();
+        data.put("booking", BookingDTO.fromEntity(booking));
+        data.put("court", CourtDTO.fromEntity(court));
+        data.put("canCancel", canCancelBooking(booking));
+
+        return ApiResponse.success(data, "获取预约详情成功");
     }
 
     @DeleteMapping("/dev/clear-all-users")
-    public ApiResponse<Map<String, Object>> clearAllUsersDev(final HttpServletRequest request) {
-        String remoteAddr = request.getRemoteAddr();
-        boolean isLocalhost = "127.0.0.1".equals(remoteAddr)
-                || "0:0:0:0:0:0:0:1".equals(remoteAddr)
-                || "localhost".equals(request.getRemoteHost());
-        boolean isDevProfile = "dev".equals(activeProfile);
-
-        if (!isLocalhost) {
-            return ApiResponse.fail(403, "此接口仅限localhost访问");
-        }
-        if (!isDevProfile) {
-            return ApiResponse.fail(403, "此接口仅限开发环境使用，当前环境: " + activeProfile);
-        }
+    public ApiResponse<Map<String, Object>> clearAllUsersDev(
+            @RequestHeader(value = "X-Dev-Ops-Token", required = false) final String opsToken) {
+        // dev 鉴权由 X-Dev-Ops-Token 头独立校验；此处仍接受任意 Authentication（含 null）以维持 dev 端点可达性
+        devOpsGuardService.checkDevOpsAccess(opsToken);
 
         long userCount = userService.getUserList(null, null, null,
                 org.springframework.data.domain.PageRequest.of(0, 1)).getTotalElements();
@@ -349,18 +313,6 @@ public class UserApiController {
         data.put("deletedUpgradeRecords", upgradeRecordCount);
         data.put("deletedStringingOrders", stringingOrderCount);
         return ApiResponse.success(data, "已清空所有用户数据");
-    }
-
-    private Map<String, Object> buildUserData(final User user) {
-        Map<String, Object> data = new HashMap<>();
-        data.put("id", user.getId());
-        data.put("username", user.getUsername());
-        data.put("phone", user.getPhone());
-        data.put("email", user.getEmail());
-        data.put("gender", user.getGender());
-        data.put("memberLevel", user.getMemberLevel());
-        data.put("bookingCount", user.getBookingCount());
-        return data;
     }
 
     private List<String> getTimeSlots() {
@@ -386,7 +338,7 @@ public class UserApiController {
 
     private void validateBooking(final Booking booking, final Long userId) {
         LocalDate today = LocalDate.now();
-        LocalDate maxDate = today.plusDays(MAX_BOOKING_DAYS);
+        LocalDate maxDate = today.plusDays(Constants.MAX_BOOKING_DAYS);
 
         if (booking.getDate().isBefore(today)) {
             throw new BusinessException("不能预约过去的日期");
@@ -400,7 +352,7 @@ public class UserApiController {
             int hour = Integer.parseInt(timeParts[0]);
             int minute = Integer.parseInt(timeParts[1]);
             LocalTime slotTime = LocalTime.of(hour, minute);
-            if (LocalTime.now().plusHours(1).isAfter(slotTime)) {
+            if (LocalTime.now().plusHours(Constants.BOOKING_HOURS_BEFORE).isAfter(slotTime)) {
                 throw new BusinessException("需要提前1小时预约");
             }
         }
@@ -425,7 +377,7 @@ public class UserApiController {
                 booking.getDate(),
                 LocalTime.parse(booking.getTimeSlot().split("-")[0])
         );
-        LocalDateTime cancelDeadline = bookingDateTime.minusHours(CANCEL_HOURS_BEFORE);
+        LocalDateTime cancelDeadline = bookingDateTime.minusHours(Constants.CANCEL_HOURS_BEFORE);
 
         if (LocalDateTime.now().isAfter(cancelDeadline)) {
             throw new BusinessException("需要提前2小时取消预约");

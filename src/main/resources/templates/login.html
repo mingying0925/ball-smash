@@ -171,21 +171,14 @@
     <!-- Bootstrap 5 JS -->
     <script src="/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
     <script>
-        // 获取CSRF令牌
-        function getCsrfToken() {
-            const name = 'XSRF-TOKEN=';
-            const decodedCookie = decodeURIComponent(document.cookie);
-            const ca = decodedCookie.split(';');
-            for(let i = 0; i <ca.length; i++) {
-                let c = ca[i];
-                while (c.charAt(0) == ' ') {
-                    c = c.substring(1);
-                }
-                if (c.indexOf(name) == 0) {
-                    return c.substring(name.length, c.length);
-                }
+        // Phase 4: 统一构造带 JWT 的请求头
+        function authHeaders() {
+            const token = localStorage.getItem('token');
+            const headers = { 'Content-Type': 'application/json' };
+            if (token) {
+                headers['Authorization'] = 'Bearer ' + token;
             }
-            return '';
+            return headers;
         }
 
         document.getElementById('loginForm').addEventListener('submit', function(e) {
@@ -214,15 +207,17 @@
             fetch('/api/login', {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json',
-                    'X-XSRF-TOKEN': getCsrfToken()
+                    'Content-Type': 'application/json'
                 },
-                credentials: 'include',
                 body: JSON.stringify({ username, password })
             })
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
+                    // Phase 4: JWT 替代 Session — 保存到 localStorage
+                    if (data.data && data.data.token) {
+                        localStorage.setItem('token', data.data.token);
+                    }
                     window.location.href = '/index';
                 } else {
                     errorMessage.textContent = data.message || '登录失败';

@@ -39,8 +39,9 @@ CREATE TABLE IF NOT EXISTS booking (
 );
 
 -- 插入测试数据
--- 管理员账号（用户名：admin，密码：123456）
-INSERT INTO admin (username, password) VALUES ('admin', '123456');
+-- 注意：默认管理员账号由 DataInitializer 启动时自动创建
+--       密码从配置项 app.admin.initial-password 读取（dev: admin@2026；prod: 必须通过环境变量 APP_ADMIN_INITIAL_PASSWORD 注入）
+--       未配置时将随机生成 16 位强密码并一次性打印到启动日志
 
 -- 5个场地
 INSERT INTO `court` (name, `status`) VALUES ('1号场', 0);

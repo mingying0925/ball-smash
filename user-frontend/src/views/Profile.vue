@@ -336,6 +336,7 @@ import { ref, reactive, onMounted, watch, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/store/user'
 import { updateUserInfo, changePassword, clearAllUsersDev } from '@/api/user'
+import { getDevOpsToken } from '@/utils/request'
 import { ElMessage } from 'element-plus'
 import { ElMessageBox } from 'element-plus'
 
@@ -478,8 +479,8 @@ async function clearAllUsers() {
         confirmButtonClass: 'el-button--danger'
       }
     )
-    const res = await clearAllUsersDev()
-    if (res.success) {
+    const res = await clearAllUsersDev(getDevOpsToken())
+    if (res.data) {
       ElMessage.success(`已清空：${res.data.deletedUsers} 个用户、${res.data.deletedBookings} 条预约、${res.data.deletedStringingOrders} 条穿线订单、${res.data.deletedUpgradeRecords} 条会员记录`)
       userStore.logout()
       router.push('/login')
@@ -497,9 +498,6 @@ watch(() => userStore.userInfo, (info) => {
     profileForm.phone = info.phone || ''
     profileForm.email = info.email || ''
     profileForm.gender = info.gender || 0
-    if (info.avatar) {
-      avatarUrl.value = info.avatar
-    }
   }
 }, { immediate: true })
 

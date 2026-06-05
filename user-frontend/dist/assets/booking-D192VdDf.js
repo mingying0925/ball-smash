@@ -1,0 +1,1 @@
+import{L as o}from"./index-BHSjlVEv.js";function r(t){return o({url:"/user/courts/status",method:"get",params:{date:t}})}function s(t){return o({url:"/user/bookings",method:"post",data:t})}function u(t){return o({url:`/user/bookings/${t}`,method:"delete"})}function n(t){return o({url:"/user/bookings",method:"get",params:{status:t}})}export{n as a,u as b,s as c,r as g};

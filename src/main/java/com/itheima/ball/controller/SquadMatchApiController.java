@@ -1,14 +1,14 @@
 package com.itheima.ball.controller;
 
 import com.itheima.ball.common.ApiResponse;
-import com.itheima.ball.common.Constants;
 import com.itheima.ball.entity.SquadMatch;
 import com.itheima.ball.exception.BusinessException;
+import com.itheima.ball.security.AuthContext;
 import com.itheima.ball.service.SquadMatchService;
-import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -35,8 +35,8 @@ public class SquadMatchApiController {
     @PostMapping
     public ApiResponse<SquadMatch> createSquad(
             @Valid @RequestBody final SquadMatch squadMatch,
-            final HttpSession session) {
-        Long userId = (Long) session.getAttribute(Constants.SESSION_USER_ID);
+            final Authentication authentication) {
+        Long userId = AuthContext.extractUserId(authentication);
         if (userId == null) {
             return ApiResponse.unauthorized("请先登录");
         }
@@ -51,8 +51,8 @@ public class SquadMatchApiController {
     @PostMapping("/{id}/join")
     public ApiResponse<SquadMatch> joinSquad(
             @PathVariable final Long id,
-            final HttpSession session) {
-        Long userId = (Long) session.getAttribute(Constants.SESSION_USER_ID);
+            final Authentication authentication) {
+        Long userId = AuthContext.extractUserId(authentication);
         if (userId == null) {
             return ApiResponse.unauthorized("请先登录");
         }
@@ -67,8 +67,8 @@ public class SquadMatchApiController {
     @PostMapping("/{id}/leave")
     public ApiResponse<SquadMatch> leaveSquad(
             @PathVariable final Long id,
-            final HttpSession session) {
-        Long userId = (Long) session.getAttribute(Constants.SESSION_USER_ID);
+            final Authentication authentication) {
+        Long userId = AuthContext.extractUserId(authentication);
         if (userId == null) {
             return ApiResponse.unauthorized("请先登录");
         }
@@ -94,8 +94,8 @@ public class SquadMatchApiController {
     @PostMapping("/{id}/quit")
     public ApiResponse<SquadMatch> quitSquad(
             @PathVariable final Long id,
-            final HttpSession session) {
-        Long userId = (Long) session.getAttribute(Constants.SESSION_USER_ID);
+            final Authentication authentication) {
+        Long userId = AuthContext.extractUserId(authentication);
         if (userId == null) {
             return ApiResponse.unauthorized("请先登录");
         }
@@ -110,8 +110,8 @@ public class SquadMatchApiController {
     @PostMapping("/{id}/cancel")
     public ApiResponse<SquadMatch> cancelSquad(
             @PathVariable final Long id,
-            final HttpSession session) {
-        Long userId = (Long) session.getAttribute(Constants.SESSION_USER_ID);
+            final Authentication authentication) {
+        Long userId = AuthContext.extractUserId(authentication);
         if (userId == null) {
             return ApiResponse.unauthorized("请先登录");
         }

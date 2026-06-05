@@ -1,5 +1,6 @@
 package com.itheima.ball.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.lang.NonNull;
@@ -10,12 +11,22 @@ import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * CORS跨域配置类.
+ * <p>所有允许的来源统一从配置项 {@code app.cors.allowed-origins} 注入，
+ * 不同环境（dev / test / prod）由对应的 {@code application-<profile>.properties} 注入.</p>
  */
 @Configuration
 public class CorsConfig implements WebMvcConfigurer {
+
+    private final List<String> allowedOriginPatterns;
+
+    public CorsConfig(
+            @Value("${app.cors.allowed-origins:http://localhost:*}") final String[] allowedOrigins) {
+        this.allowedOriginPatterns = Arrays.asList(allowedOrigins);
+    }
 
     /**
      * 配置跨域映射.
@@ -24,12 +35,7 @@ public class CorsConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(@NonNull final CorsRegistry registry) {
         registry.addMapping("/api/**")
-                // 限制为特定前端域名，提高安全性
-                .allowedOriginPatterns(
-                        "http://localhost:*",
-                        "http://127.0.0.1:*",
-                        "https://*.yourdomain.com"  // 生产环境替换为实际域名
-                )
+                .allowedOriginPatterns(allowedOriginPatterns.toArray(new String[0]))
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
                 .allowCredentials(true)
@@ -43,12 +49,7 @@ public class CorsConfig implements WebMvcConfigurer {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        // 限制为特定前端域名，提高安全性
-        configuration.setAllowedOriginPatterns(Arrays.asList(
-                "http://localhost:*",
-                "http://127.0.0.1:*",
-                "https://*.yourdomain.com"  // 生产环境替换为实际域名
-        ));
+        configuration.setAllowedOriginPatterns(allowedOriginPatterns);
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("*"));
         configuration.setAllowCredentials(true);

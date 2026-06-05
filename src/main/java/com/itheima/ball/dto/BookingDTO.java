@@ -8,6 +8,8 @@ import lombok.Builder;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 预约数据传输对象.
@@ -64,6 +66,20 @@ public class BookingDTO {
                 .statusText(getStatusDescription(booking.getStatus()))
                 .paymentStatusText(getPaymentStatusDescription(booking.getPaymentStatus()))
                 .build();
+    }
+
+    /**
+     * 批量转换.
+     * @param bookings 预约实体列表
+     * @return BookingDTO列表
+     */
+    public static List<BookingDTO> fromEntities(final List<Booking> bookings) {
+        if (bookings == null) {
+            return List.of();
+        }
+        return bookings.stream()
+                .map(BookingDTO::fromEntity)
+                .collect(Collectors.toList());
     }
     
     /**

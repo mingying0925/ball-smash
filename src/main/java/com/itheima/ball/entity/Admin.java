@@ -1,5 +1,6 @@
 package com.itheima.ball.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
@@ -17,6 +18,7 @@ public class Admin {
     private String username;
 
     @NotBlank(message = "密码不能为空")
+    @JsonIgnore
     @Column(nullable = false)
     private String password;
 }

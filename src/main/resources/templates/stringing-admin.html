@@ -351,6 +351,13 @@
     
     <!-- 页面JavaScript -->
     <script>
+        // Phase 4: 统一构造带 JWT 的请求头
+        function authHeaders(extra = {}) {
+            const token = localStorage.getItem('token');
+            return Object.assign({ 'Content-Type': 'application/json' }, extra,
+                token ? { 'Authorization': 'Bearer ' + token } : {});
+        }
+
         // 全局变量
         let currentOrdersPage = 0;
         let currentStatusFilter = '';
@@ -366,7 +373,8 @@
             currentOrdersPage = page;
             currentStatusFilter = status;
             
-            fetch(`/api/admin/stringing/orders?page=${page}&size=10&status=${status}`)
+            fetch(`/api/admin/stringing/orders?page=${page}&size=10&status=${status}`,
+                { headers: authHeaders() })
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
@@ -454,7 +462,8 @@
         
         // 查看订单详情
         function viewOrderDetail(orderId) {
-            fetch(`/api/admin/stringing/orders/${orderId}`)
+            fetch(`/api/admin/stringing/orders/${orderId}`,
+                { headers: authHeaders() })
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
@@ -481,9 +490,7 @@
             const newStatus = document.getElementById('updateStatusSelect').value;
             fetch(`/api/admin/stringing/orders/${orderId}/status`, {
                 method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+                headers: authHeaders(),
                 body: JSON.stringify({ status: newStatus })
             })
             .then(response => response.json())
@@ -527,7 +534,8 @@
         
         // 加载线材列表
         function loadMaterials() {
-            fetch('/api/admin/stringing/materials')
+            fetch('/api/admin/stringing/materials',
+                { headers: authHeaders() })
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
@@ -576,9 +584,7 @@
             
             fetch('/api/admin/stringing/materials', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+                headers: authHeaders(),
                 body: JSON.stringify(materialData)
             })
             .then(response => response.json())
@@ -603,7 +609,8 @@
         
         // 编辑线材
         function editMaterial(materialId) {
-            fetch(`/api/admin/stringing/materials/${materialId}`)
+            fetch(`/api/admin/stringing/materials/${materialId}`,
+                { headers: authHeaders() })
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
@@ -645,9 +652,7 @@
             
             fetch(`/api/admin/stringing/materials/${materialId}`, {
                 method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
+                headers: authHeaders(),
                 body: JSON.stringify(materialData)
             })
             .then(response => response.json())
@@ -677,9 +682,7 @@
                 if (!isNaN(quantity)) {
                     fetch(`/api/admin/stringing/materials/${materialId}/stock`, {
                         method: 'PUT',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
+                        headers: authHeaders(),
                         body: JSON.stringify({ quantity })
                     })
                     .then(response => response.json())

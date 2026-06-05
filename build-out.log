@@ -1,0 +1,407 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.itheima:ball >--------------------------
+[INFO] Building ball 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.3.4:run (default-cli) > test-compile @ ball >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ ball ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 10 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ ball ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 68 source files with javac [debug parameters release 17] to target\classes
+[INFO] ”…”⁄‘⁄¿‡¬∑æ∂÷–∑¢œ÷¡À“ª∏ˆªÚ∂‡∏ˆ¥¶¿Ì≥Ã–Ú£¨“Ú¥À∆Ù”√¡À
+  ≈˙◊¢¥¶¿Ì°£Œ¥¿¥∑¢––∞Êµƒ javac ø…ƒ‹ª·Ω˚”√≈˙◊¢¥¶¿Ì£¨
+  ≥˝∑«÷¡…Ÿ∞¥√˚≥∆÷∏∂®¡À“ª∏ˆ¥¶¿Ì≥Ã–Ú (-processor)£¨
+  ªÚ÷∏∂®¡ÀÀ—À˜¬∑æ∂ (--processor-path, --processor-module-path)£¨
+  ªÚœ‘ Ω∆Ù”√¡À≈˙◊¢¥¶¿Ì (-proc:only, -proc:full)°£
+  ø… π”√ -Xlint:-options “˛≤ÿ¥Àœ˚œ¢°£
+  ø… π”√ -proc:none Ω˚”√≈˙◊¢¥¶¿Ì°£
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ball ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ ball ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 12 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] ”…”⁄‘⁄¿‡¬∑æ∂÷–∑¢œ÷¡À“ª∏ˆªÚ∂‡∏ˆ¥¶¿Ì≥Ã–Ú£¨“Ú¥À∆Ù”√¡À
+  ≈˙◊¢¥¶¿Ì°£Œ¥¿¥∑¢––∞Êµƒ javac ø…ƒ‹ª·Ω˚”√≈˙◊¢¥¶¿Ì£¨
+  ≥˝∑«÷¡…Ÿ∞¥√˚≥∆÷∏∂®¡À“ª∏ˆ¥¶¿Ì≥Ã–Ú (-processor)£¨
+  ªÚ÷∏∂®¡ÀÀ—À˜¬∑æ∂ (--processor-path, --processor-module-path)£¨
+  ªÚœ‘ Ω∆Ù”√¡À≈˙◊¢¥¶¿Ì (-proc:only, -proc:full)°£
+  ø… π”√ -Xlint:-options “˛≤ÿ¥Àœ˚œ¢°£
+  ø… π”√ -proc:none Ω˚”√≈˙◊¢¥¶¿Ì°£
+[INFO] 
+[INFO] <<< spring-boot:3.3.4:run (default-cli) < test-compile @ ball <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.3.4:run (default-cli) @ ball ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.4)
+
+2026-06-05 08:37:54.032 [34mINFO [0;39m [background-preinit] [36mo.h.validator.internal.util.Version[0;39m - HV000001: Hibernate Validator 8.0.1.Final
+2026-06-05 08:37:54.052 [34mINFO [0;39m [main] [36mcom.itheima.ball.BallApplication[0;39m - Starting BallApplication using Java 21.0.1 with PID 5956 (D:\development\ball\target\classes started by mingyingplus in D:\development\ball)
+2026-06-05 08:37:54.052 [39mDEBUG[0;39m [main] [36mcom.itheima.ball.BallApplication[0;39m - Running with Spring Boot v3.3.4, Spring v6.1.13
+2026-06-05 08:37:54.053 [34mINFO [0;39m [main] [36mcom.itheima.ball.BallApplication[0;39m - The following 1 profile is active: "dev"
+2026-06-05 08:37:54.508 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationDelegate[0;39m - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-06-05 08:37:54.509 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationDelegate[0;39m - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-05 08:37:54.607 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationDelegate[0;39m - Finished Spring Data repository scanning in 93 ms. Found 11 JPA repository interfaces.
+2026-06-05 08:37:54.617 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationDelegate[0;39m - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-06-05 08:37:54.618 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationDelegate[0;39m - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-06-05 08:37:54.627 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationExtensionSupport[0;39m - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.itheima.ball.repository.AdminRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-06-05 08:37:54.628 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationExtensionSupport[0;39m - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.itheima.ball.repository.BookingRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-06-05 08:37:54.628 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationExtensionSupport[0;39m - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.itheima.ball.repository.CoachRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-06-05 08:37:54.629 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationExtensionSupport[0;39m - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.itheima.ball.repository.CourtRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-06-05 08:37:54.629 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationExtensionSupport[0;39m - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.itheima.ball.repository.MemberUpgradeRecordRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-06-05 08:37:54.629 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationExtensionSupport[0;39m - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.itheima.ball.repository.SquadMatchRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-06-05 08:37:54.629 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationExtensionSupport[0;39m - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.itheima.ball.repository.SquadMemberRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-06-05 08:37:54.629 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationExtensionSupport[0;39m - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.itheima.ball.repository.StringingConfigRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-06-05 08:37:54.630 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationExtensionSupport[0;39m - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.itheima.ball.repository.StringingOrderRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-06-05 08:37:54.630 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationExtensionSupport[0;39m - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.itheima.ball.repository.StringMaterialRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-06-05 08:37:54.630 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationExtensionSupport[0;39m - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.itheima.ball.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-06-05 08:37:54.630 [34mINFO [0;39m [main] [36mo.s.d.r.c.RepositoryConfigurationDelegate[0;39m - Finished Spring Data repository scanning in 8 ms. Found 0 Redis repository interfaces.
+2026-06-05 08:37:54.972 [34mINFO [0;39m [main] [36mo.s.b.w.e.tomcat.TomcatWebServer[0;39m - Tomcat initialized with port 8081 (http)
+2026-06-05 08:37:54.978 [34mINFO [0;39m [main] [36mo.a.coyote.http11.Http11NioProtocol[0;39m - Initializing ProtocolHandler ["http-nio-8081"]
+2026-06-05 08:37:54.980 [34mINFO [0;39m [main] [36mo.a.catalina.core.StandardService[0;39m - Starting service [Tomcat]
+2026-06-05 08:37:54.980 [34mINFO [0;39m [main] [36mo.a.catalina.core.StandardEngine[0;39m - Starting Servlet engine: [Apache Tomcat/10.1.30]
+2026-06-05 08:37:55.016 [34mINFO [0;39m [main] [36mo.a.c.c.C.[Tomcat].[localhost].[/][0;39m - Initializing Spring embedded WebApplicationContext
+2026-06-05 08:37:55.017 [34mINFO [0;39m [main] [36mo.s.b.w.s.c.ServletWebServerApplicationContext[0;39m - Root WebApplicationContext: initialization completed in 941 ms
+2026-06-05 08:37:55.030 [34mINFO [0;39m [main] [36mcom.itheima.ball.security.JwtUtils[0;39m - JwtUtils ÂàùÂßãÂåñÂÆåÊàêÔºåÂØÜÈí•ÈïøÂ∫¶=70 bytesÔºåËøáÊúüÊó∂Èó¥=86400000 ms
+2026-06-05 08:37:55.194 [39mDEBUG[0;39m [main] [36mc.i.b.s.JwtAuthenticationFilter[0;39m - Filter 'jwtAuthenticationFilter' configured for use
+2026-06-05 08:37:55.204 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - Driver class com.mysql.cj.jdbc.Driver found in Thread context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@6bc7c054
+2026-06-05 08:37:55.258 [34mINFO [0;39m [main] [36mo.h.jpa.internal.util.LogHelper[0;39m - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-05 08:37:55.283 [34mINFO [0;39m [main] [36morg.hibernate.Version[0;39m - HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-06-05 08:37:55.299 [34mINFO [0;39m [main] [36mo.h.c.i.RegionFactoryInitiator[0;39m - HHH000026: Second-level cache disabled
+2026-06-05 08:37:55.451 [34mINFO [0;39m [main] [36mo.s.o.j.p.SpringPersistenceUnitInfo[0;39m - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-05 08:37:55.467 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - BallHikariCP - configuration:
+2026-06-05 08:37:55.469 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - allowPoolSuspension.............false
+2026-06-05 08:37:55.470 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - autoCommit......................true
+2026-06-05 08:37:55.470 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - catalog.........................none
+2026-06-05 08:37:55.470 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - connectionInitSql...............none
+2026-06-05 08:37:55.470 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - connectionTestQuery.............none
+2026-06-05 08:37:55.470 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - connectionTimeout...............30000
+2026-06-05 08:37:55.471 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - dataSource......................none
+2026-06-05 08:37:55.471 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - dataSourceClassName.............none
+2026-06-05 08:37:55.471 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - dataSourceJNDI..................none
+2026-06-05 08:37:55.471 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - dataSourceProperties............{password=<masked>}
+2026-06-05 08:37:55.471 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - driverClassName................."com.mysql.cj.jdbc.Driver"
+2026-06-05 08:37:55.471 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - exceptionOverrideClassName......none
+2026-06-05 08:37:55.472 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - healthCheckProperties...........{}
+2026-06-05 08:37:55.472 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - healthCheckRegistry.............none
+2026-06-05 08:37:55.472 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - idleTimeout.....................300000
+2026-06-05 08:37:55.472 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - initializationFailTimeout.......1
+2026-06-05 08:37:55.472 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - isolateInternalQueries..........false
+2026-06-05 08:37:55.472 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - jdbcUrl.........................jdbc:mysql://localhost:3306/ball_court?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+2026-06-05 08:37:55.473 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - keepaliveTime...................0
+2026-06-05 08:37:55.473 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - leakDetectionThreshold..........0
+2026-06-05 08:37:55.473 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - maxLifetime.....................1800000
+2026-06-05 08:37:55.473 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - maximumPoolSize.................20
+2026-06-05 08:37:55.473 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - metricRegistry..................none
+2026-06-05 08:37:55.473 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - metricsTrackerFactory...........none
+2026-06-05 08:37:55.473 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - minimumIdle.....................5
+2026-06-05 08:37:55.473 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - password........................<masked>
+2026-06-05 08:37:55.473 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - poolName........................"BallHikariCP"
+2026-06-05 08:37:55.474 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - readOnly........................false
+2026-06-05 08:37:55.474 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - registerMbeans..................false
+2026-06-05 08:37:55.474 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - scheduledExecutor...............none
+2026-06-05 08:37:55.474 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - schema..........................none
+2026-06-05 08:37:55.475 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - threadFactory...................internal
+2026-06-05 08:37:55.475 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - transactionIsolation............default
+2026-06-05 08:37:55.475 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - username........................"root"
+2026-06-05 08:37:55.475 [39mDEBUG[0;39m [main] [36mcom.zaxxer.hikari.HikariConfig[0;39m - validationTimeout...............5000
+2026-06-05 08:37:55.475 [34mINFO [0;39m [main] [36mcom.zaxxer.hikari.HikariDataSource[0;39m - BallHikariCP - Starting...
+2026-06-05 08:37:55.558 [34mINFO [0;39m [main] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@34ede267
+2026-06-05 08:37:55.559 [34mINFO [0;39m [main] [36mcom.zaxxer.hikari.HikariDataSource[0;39m - BallHikariCP - Start completed.
+2026-06-05 08:37:55.604 [39mDEBUG[0;39m [main] [36mo.h.t.d.sql.spi.DdlTypeRegistry[0;39m - addDescriptor(12, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@2e40ea48) replaced previous registration(org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@5cba474f)
+2026-06-05 08:37:55.605 [39mDEBUG[0;39m [main] [36mo.h.t.d.sql.spi.DdlTypeRegistry[0;39m - addDescriptor(-9, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@291028d7) replaced previous registration(org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@2b4954a4)
+2026-06-05 08:37:55.605 [39mDEBUG[0;39m [main] [36mo.h.t.d.sql.spi.DdlTypeRegistry[0;39m - addDescriptor(-3, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@2f2f92f) replaced previous registration(org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@cfc4601)
+2026-06-05 08:37:55.605 [39mDEBUG[0;39m [main] [36mo.h.t.d.sql.spi.DdlTypeRegistry[0;39m - addDescriptor(4003, org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@240291d9) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@450f0d89)
+2026-06-05 08:37:55.605 [39mDEBUG[0;39m [main] [36mo.h.t.d.sql.spi.DdlTypeRegistry[0;39m - addDescriptor(4001, org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@50a1af86) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@3e0327dd)
+2026-06-05 08:37:55.605 [39mDEBUG[0;39m [main] [36mo.h.t.d.sql.spi.DdlTypeRegistry[0;39m - addDescriptor(4002, org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@ebff59d) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@3361d286)
+2026-06-05 08:37:55.605 [39mDEBUG[0;39m [main] [36mo.h.t.d.sql.spi.DdlTypeRegistry[0;39m - addDescriptor(2004, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@6ee186f3) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@49fb693d)
+2026-06-05 08:37:55.606 [39mDEBUG[0;39m [main] [36mo.h.t.d.sql.spi.DdlTypeRegistry[0;39m - addDescriptor(2005, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@38197e82) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@5516ee5)
+2026-06-05 08:37:55.606 [39mDEBUG[0;39m [main] [36mo.h.t.d.sql.spi.DdlTypeRegistry[0;39m - addDescriptor(2011, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@6765b6a2) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@75c589f2)
+2026-06-05 08:37:55.667 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Before cleanup stats (total=1, active=0, idle=1, waiting=0)
+2026-06-05 08:37:55.667 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After cleanup  stats (total=1, active=0, idle=1, waiting=0)
+2026-06-05 08:37:55.671 [39mDEBUG[0;39m [BallHikariCP connection adder] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@5fb1e266
+2026-06-05 08:37:55.714 [39mDEBUG[0;39m [BallHikariCP connection adder] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After adding stats (total=2, active=0, idle=2, waiting=0)
+2026-06-05 08:37:55.716 [39mDEBUG[0;39m [BallHikariCP connection adder] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@1e8ce85d
+2026-06-05 08:37:55.761 [39mDEBUG[0;39m [BallHikariCP connection adder] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After adding stats (total=3, active=0, idle=3, waiting=0)
+2026-06-05 08:37:55.764 [39mDEBUG[0;39m [BallHikariCP connection adder] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@2fd81533
+2026-06-05 08:37:55.808 [39mDEBUG[0;39m [BallHikariCP connection adder] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After adding stats (total=4, active=0, idle=4, waiting=0)
+2026-06-05 08:37:55.811 [39mDEBUG[0;39m [BallHikariCP connection adder] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Added connection com.mysql.cj.jdbc.ConnectionImpl@7ea31712
+2026-06-05 08:37:55.854 [39mDEBUG[0;39m [BallHikariCP connection adder] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After adding stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:37:56.162 [34mINFO [0;39m [main] [36mo.h.e.t.j.p.i.JtaPlatformInitiator[0;39m - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-05 08:37:56.189 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table booking 
+       modify column discount_rate tinyint default 100 not null
+Hibernate: 
+    alter table booking 
+       modify column discount_rate tinyint default 100 not null
+2026-06-05 08:37:56.200 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table booking 
+       modify column payment_status tinyint default 0 not null
+Hibernate: 
+    alter table booking 
+       modify column payment_status tinyint default 0 not null
+2026-06-05 08:37:56.209 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table booking 
+       modify column booking_status tinyint default 0 not null
+Hibernate: 
+    alter table booking 
+       modify column booking_status tinyint default 0 not null
+2026-06-05 08:37:56.219 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table coaches 
+       modify column bio TEXT
+Hibernate: 
+    alter table coaches 
+       modify column bio TEXT
+2026-06-05 08:37:56.228 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table coaches 
+       modify column status tinyint default 0 not null
+Hibernate: 
+    alter table coaches 
+       modify column status tinyint default 0 not null
+2026-06-05 08:37:56.237 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table `court` 
+       modify column `status` tinyint default 0 not null
+Hibernate: 
+    alter table `court` 
+       modify column `status` tinyint default 0 not null
+2026-06-05 08:37:56.243 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table squad_match 
+       modify column joined_slots tinyint default 0 not null
+Hibernate: 
+    alter table squad_match 
+       modify column joined_slots tinyint default 0 not null
+2026-06-05 08:37:56.250 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table squad_match 
+       modify column level tinyint default 1 not null
+Hibernate: 
+    alter table squad_match 
+       modify column level tinyint default 1 not null
+2026-06-05 08:37:56.258 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table squad_match 
+       modify column status tinyint default 0 not null
+Hibernate: 
+    alter table squad_match 
+       modify column status tinyint default 0 not null
+2026-06-05 08:37:56.267 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table squad_match 
+       modify column total_slots tinyint default 4 not null
+Hibernate: 
+    alter table squad_match 
+       modify column total_slots tinyint default 4 not null
+2026-06-05 08:37:56.275 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table stringing_config 
+       modify column config_value TEXT
+Hibernate: 
+    alter table stringing_config 
+       modify column config_value TEXT
+2026-06-05 08:37:56.282 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table stringing_order 
+       modify column admin_notes TEXT
+Hibernate: 
+    alter table stringing_order 
+       modify column admin_notes TEXT
+2026-06-05 08:37:56.292 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table stringing_order 
+       modify column delivery_address TEXT
+Hibernate: 
+    alter table stringing_order 
+       modify column delivery_address TEXT
+2026-06-05 08:37:56.303 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table stringing_order 
+       modify column user_notes TEXT
+Hibernate: 
+    alter table stringing_order 
+       modify column user_notes TEXT
+2026-06-05 08:37:56.313 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table users 
+       modify column gender tinyint default 0
+Hibernate: 
+    alter table users 
+       modify column gender tinyint default 0
+2026-06-05 08:37:56.324 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table users 
+       modify column member_discount tinyint default 100
+Hibernate: 
+    alter table users 
+       modify column member_discount tinyint default 100
+2026-06-05 08:37:56.334 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table users 
+       modify column member_level tinyint default 0
+Hibernate: 
+    alter table users 
+       modify column member_level tinyint default 0
+2026-06-05 08:37:56.344 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table users 
+       modify column member_status tinyint default 0
+Hibernate: 
+    alter table users 
+       modify column member_status tinyint default 0
+2026-06-05 08:37:56.353 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    alter table users 
+       modify column status tinyint default 0
+Hibernate: 
+    alter table users 
+       modify column status tinyint default 0
+2026-06-05 08:37:56.384 [34mINFO [0;39m [main] [36mo.s.o.j.LocalContainerEntityManagerFactoryBean[0;39m - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-05 08:37:56.643 [34mINFO [0;39m [main] [36mo.s.d.j.r.query.QueryEnhancerFactory[0;39m - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-05 08:37:57.101 [31mWARN [0;39m [main] [36mo.s.b.a.s.s.UserDetailsServiceAutoConfiguration[0;39m - 
+
+Using generated security password: 014573d6-8462-410f-be01-7e59809d6e6a
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-06-05 08:37:57.105 [34mINFO [0;39m [main] [36mo.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer[0;39m - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-06-05 08:37:57.142 [39mDEBUG[0;39m [main] [36mo.s.w.s.s.s.WebSocketHandlerMapping[0;39m - Patterns [/ws/matchmaking] in 'webSocketHandlerMapping'
+2026-06-05 08:37:57.154 [34mINFO [0;39m [main] [36mo.s.b.a.w.s.WelcomePageHandlerMapping[0;39m - Adding welcome page template: index
+2026-06-05 08:37:57.217 [39mDEBUG[0;39m [main] [36mo.s.w.s.m.m.a.RequestMappingHandlerMapping[0;39m - 91 mappings in 'requestMappingHandlerMapping'
+2026-06-05 08:37:57.272 [39mDEBUG[0;39m [main] [36mo.s.w.s.h.SimpleUrlHandlerMapping[0;39m - Patterns [/webjars/**, /**, /swagger-ui*/*swagger-initializer.js, /swagger-ui*/**] in 'resourceHandlerMapping'
+2026-06-05 08:37:57.280 [34mINFO [0;39m [main] [36mc.itheima.ball.config.SecurityConfig[0;39m - ÂêØÁî®ÂºÄÂèëÁéØÂ¢ÉÂÆâÂÖ®ÈÖçÁΩÆ - permitAll(JWT ËøáÊª§Âô®‰ªçÊ≥®ÂÜå‰ΩÜÊó† Token ‰∏çÁîüÊïà)
+2026-06-05 08:37:57.302 [39mDEBUG[0;39m [main] [36mo.s.s.web.DefaultSecurityFilterChain[0;39m - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, LogoutFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-06-05 08:37:57.359 [39mDEBUG[0;39m [main] [36mo.s.w.s.m.m.a.RequestMappingHandlerAdapter[0;39m - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2026-06-05 08:37:57.379 [39mDEBUG[0;39m [main] [36mo.s.w.s.m.m.a.ExceptionHandlerExceptionResolver[0;39m - ControllerAdvice beans: 2 @ExceptionHandler, 1 ResponseBodyAdvice
+2026-06-05 08:37:57.536 [34mINFO [0;39m [main] [36mo.a.coyote.http11.Http11NioProtocol[0;39m - Starting ProtocolHandler ["http-nio-8081"]
+2026-06-05 08:37:57.545 [34mINFO [0;39m [main] [36mo.s.b.w.e.tomcat.TomcatWebServer[0;39m - Tomcat started on port 8081 (http) with context path '/'
+2026-06-05 08:37:57.550 [34mINFO [0;39m [main] [36mcom.itheima.ball.BallApplication[0;39m - Started BallApplication in 3.69 seconds (process running for 4.034)
+2026-06-05 08:37:57.611 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    select
+        a1_0.id,
+        a1_0.password,
+        a1_0.username 
+    from
+        admin a1_0 
+    where
+        a1_0.username=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.password,
+        a1_0.username 
+    from
+        admin a1_0 
+    where
+        a1_0.username=?
+2026-06-05 08:37:57.612 [39mTRACE[0;39m [main] [36morg.hibernate.orm.jdbc.bind[0;39m - binding parameter (1:VARCHAR) <- [admin]
+2026-06-05 08:37:57.620 [39mDEBUG[0;39m [main] [36mc.itheima.ball.service.CourtService[0;39m - ‰ªéÊï∞ÊçÆÂ∫ìÂä†ËΩΩÂú∫Âú∞ÂàóË°®
+2026-06-05 08:37:57.628 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    select
+        c1_0.id,
+        c1_0.name,
+        c1_0.`status` 
+    from
+        `court` c1_0
+Hibernate: 
+    select
+        c1_0.id,
+        c1_0.name,
+        c1_0.`status` 
+    from
+        `court` c1_0
+2026-06-05 08:37:57.634 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    select
+        count(*) 
+    from
+        string_material sm1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        string_material sm1_0
+2026-06-05 08:37:57.638 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    select
+        count(*) 
+    from
+        stringing_config sc1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        stringing_config sc1_0
+2026-06-05 08:37:57.641 [39mDEBUG[0;39m [main] [36morg.hibernate.SQL[0;39m - 
+    select
+        count(*) 
+    from
+        coaches c1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        coaches c1_0
+2026-06-05 08:38:25.681 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Before cleanup stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:38:25.681 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After cleanup  stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:38:25.682 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Fill pool skipped, pool has sufficient level or currently being filled.
+2026-06-05 08:38:47.212 [34mINFO [0;39m [http-nio-8081-exec-1] [36mo.a.c.c.C.[Tomcat].[localhost].[/][0;39m - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-05 08:38:47.212 [34mINFO [0;39m [http-nio-8081-exec-1] [36mo.s.web.servlet.DispatcherServlet[0;39m - Initializing Servlet 'dispatcherServlet'
+2026-06-05 08:38:47.213 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.web.servlet.DispatcherServlet[0;39m - Detected StandardServletMultipartResolver
+2026-06-05 08:38:47.213 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.web.servlet.DispatcherServlet[0;39m - Detected AcceptHeaderLocaleResolver
+2026-06-05 08:38:47.213 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.web.servlet.DispatcherServlet[0;39m - Detected FixedThemeResolver
+2026-06-05 08:38:47.214 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.web.servlet.DispatcherServlet[0;39m - Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@611b2857
+2026-06-05 08:38:47.214 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.web.servlet.DispatcherServlet[0;39m - Detected org.springframework.web.servlet.support.SessionFlashMapManager@72c9576a
+2026-06-05 08:38:47.214 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.web.servlet.DispatcherServlet[0;39m - enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2026-06-05 08:38:47.214 [34mINFO [0;39m [http-nio-8081-exec-1] [36mo.s.web.servlet.DispatcherServlet[0;39m - Completed initialization in 2 ms
+2026-06-05 08:38:47.222 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.security.web.FilterChainProxy[0;39m - Securing POST /api/user/register
+2026-06-05 08:38:47.227 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.s.w.a.AnonymousAuthenticationFilter[0;39m - Set SecurityContextHolder to anonymous SecurityContext
+2026-06-05 08:38:47.228 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.security.web.FilterChainProxy[0;39m - Secured POST /api/user/register
+2026-06-05 08:38:47.229 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.web.servlet.DispatcherServlet[0;39m - POST "/api/user/register", parameters={}
+2026-06-05 08:38:47.230 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.w.s.m.m.a.RequestMappingHandlerMapping[0;39m - Mapped to com.itheima.ball.controller.UserApiController#register(User)
+2026-06-05 08:38:47.279 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.w.s.m.m.a.RequestResponseBodyMethodProcessor[0;39m - Read "application/json;charset=UTF-8" to [User(id=null, username=testuser, password=123456, phone=13800138000, email=null, gender=0, memberLev (truncated)...]
+2026-06-05 08:38:47.296 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.w.s.m.m.a.ExceptionHandlerExceptionResolver[0;39m - Using @ExceptionHandler com.itheima.ball.exception.GlobalExceptionHandler#handleBusinessException(BusinessException, HttpServletRequest)
+2026-06-05 08:38:47.297 [31mWARN [0;39m [http-nio-8081-exec-1] [36mc.i.b.e.GlobalExceptionHandler[0;39m - ‰∏öÂä°ÂºÇÂ∏∏ [/api/user/register]: ÂØÜÁ†ÅÈúÄ6-20‰Ωç‰∏îÂåÖÂê´Â≠óÊØçÂíåÊï∞Â≠ó
+2026-06-05 08:38:47.307 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.w.s.m.m.a.HttpEntityMethodProcessor[0;39m - Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-06-05 08:38:47.308 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.w.s.m.m.a.HttpEntityMethodProcessor[0;39m - Writing [com.itheima.ball.common.ApiResponse@62278096]
+2026-06-05 08:38:47.314 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.w.s.m.m.a.ExceptionHandlerExceptionResolver[0;39m - Resolved [com.itheima.ball.exception.BusinessException: ÂØÜÁ†ÅÈúÄ6-20‰Ωç‰∏îÂåÖÂê´Â≠óÊØçÂíåÊï∞Â≠ó]
+2026-06-05 08:38:47.315 [39mDEBUG[0;39m [http-nio-8081-exec-1] [36mo.s.web.servlet.DispatcherServlet[0;39m - Completed 400 BAD_REQUEST
+2026-06-05 08:38:55.685 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Before cleanup stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:38:55.685 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After cleanup  stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:38:55.685 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Fill pool skipped, pool has sufficient level or currently being filled.
+2026-06-05 08:39:25.686 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Before cleanup stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:39:25.686 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After cleanup  stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:39:25.687 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Fill pool skipped, pool has sufficient level or currently being filled.
+2026-06-05 08:39:55.702 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Before cleanup stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:39:55.702 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After cleanup  stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:39:55.702 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Fill pool skipped, pool has sufficient level or currently being filled.
+2026-06-05 08:40:25.707 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Before cleanup stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:40:25.707 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After cleanup  stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:40:25.707 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Fill pool skipped, pool has sufficient level or currently being filled.
+2026-06-05 08:40:55.707 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Before cleanup stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:40:55.708 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After cleanup  stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:40:55.708 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Fill pool skipped, pool has sufficient level or currently being filled.
+2026-06-05 08:41:25.726 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Before cleanup stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:41:25.726 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After cleanup  stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:41:25.726 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Fill pool skipped, pool has sufficient level or currently being filled.
+2026-06-05 08:41:55.731 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Before cleanup stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:41:55.732 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After cleanup  stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:41:55.732 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Fill pool skipped, pool has sufficient level or currently being filled.
+2026-06-05 08:42:25.739 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Before cleanup stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:42:25.739 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After cleanup  stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:42:25.739 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Fill pool skipped, pool has sufficient level or currently being filled.
+2026-06-05 08:42:55.754 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Before cleanup stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:42:55.754 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After cleanup  stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:42:55.754 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Fill pool skipped, pool has sufficient level or currently being filled.
+2026-06-05 08:43:25.766 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Before cleanup stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:43:25.767 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After cleanup  stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:43:25.767 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Fill pool skipped, pool has sufficient level or currently being filled.
+2026-06-05 08:43:55.781 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Before cleanup stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:43:55.781 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After cleanup  stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:43:55.781 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Fill pool skipped, pool has sufficient level or currently being filled.
+2026-06-05 08:44:25.783 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Before cleanup stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:44:25.783 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After cleanup  stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:44:25.784 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Fill pool skipped, pool has sufficient level or currently being filled.
+2026-06-05 08:44:55.784 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Before cleanup stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:44:55.784 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - After cleanup  stats (total=5, active=0, idle=5, waiting=0)
+2026-06-05 08:44:55.784 [39mDEBUG[0;39m [BallHikariCP housekeeper] [36mcom.zaxxer.hikari.pool.HikariPool[0;39m - BallHikariCP - Fill pool skipped, pool has sufficient level or currently being filled.

@@ -364,6 +364,12 @@
 
     <script src="/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
     <script>
+        // Phase 4: 统一构造带 JWT 的请求头
+        function authHeaders() {
+            const token = localStorage.getItem('token');
+            return token ? { 'Authorization': 'Bearer ' + token } : {};
+        }
+
         const now = new Date();
         const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
         document.getElementById('currentDate').textContent = now.toLocaleDateString('zh-CN', options);
@@ -550,7 +556,7 @@
 
         async function loadDashboardCharts() {
             try {
-                const trendRes = await fetch('/api/dashboard/booking-trend');
+                const trendRes = await fetch('/api/dashboard/booking-trend', { headers: authHeaders() });
                 const trendJson = await trendRes.json();
                 if (trendJson.success && trendJson.data) {
                     initBookingTrendChart(trendJson.data);
@@ -566,7 +572,7 @@
             }
 
             try {
-                const radarRes = await fetch('/api/dashboard/user-radar');
+                const radarRes = await fetch('/api/dashboard/user-radar', { headers: authHeaders() });
                 const radarJson = await radarRes.json();
                 if (radarJson.success && radarJson.data) {
                     initUserRadarChart(radarJson.data);

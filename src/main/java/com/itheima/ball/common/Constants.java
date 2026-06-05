@@ -113,19 +113,7 @@ public final class Constants {
     public static final int STRINGING_STATUS_COMPLETED = 2;
     /** 穿线订单状态：已取消. */
     public static final int STRINGING_STATUS_CANCELLED = 3;
-    
-    // ==================== Session相关常量 ====================
-    
-    /** Session中用户ID的key. */
-    public static final String SESSION_USER_ID = "userId";
-    /** Session中用户名的key. */
-    public static final String SESSION_USERNAME = "user";
-    /** Session中管理员的key. */
-    public static final String SESSION_ADMIN = "admin";
-    
-    /** Session超时时间（秒）：7天. */
-    public static final int SESSION_TIMEOUT_SECONDS = 7 * 24 * 60 * 60;
-    
+
     // ==================== 分页相关常量 ====================
     
     /** 默认页码. */

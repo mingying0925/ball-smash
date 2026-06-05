@@ -289,6 +289,16 @@
     </div>
 
     <script>
+        // Phase 4: jQuery ajax 注入 JWT Bearer 头
+        $.ajaxSetup({
+            beforeSend: function(xhr) {
+                const token = localStorage.getItem('token');
+                if (token) {
+                    xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+                }
+            }
+        });
+
         // 全局变量
         let currentPage = 0;
         let pageSize = 10;

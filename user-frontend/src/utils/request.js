@@ -5,9 +5,19 @@ import router from '@/router'
 const API_CONFIG = {
   baseURL: '/api',
   timeout: 15000,
-  withCredentials: true,
+  withCredentials: false,
   retryCount: 2,
   retryDelay: 1000
+}
+
+/**
+ * 获取 DevOps 运维 Token（用于调用后端受限的 dev 接口，如一键清库）.
+ * <p>从 Vite 注入的环境变量 {@code VITE_DEV_OPS_TOKEN} 读取，
+ * 与后端 {@code app.dev.ops-token} 配置项保持一致。prod 环境应留空.</p>
+ * @returns {string} 运维 Token（prod 可能为空字符串）
+ */
+export function getDevOpsToken() {
+  return import.meta.env.VITE_DEV_OPS_TOKEN || ''
 }
 
 const request = axios.create({
@@ -40,6 +50,13 @@ let isRedirecting = false
 request.interceptors.request.use(
   config => {
     config.metadata = { startTime: new Date() }
+
+    // 注入 JWT Bearer 头（Phase 4：完全替代 cookie session）
+    const token = localStorage.getItem('token')
+    if (token && !config.headers.Authorization) {
+      config.headers.Authorization = `Bearer ${token}`
+    }
+
     return config
   },
   error => {
@@ -124,7 +141,7 @@ function handleBusinessError(res, config) {
       break
 
     case 409:
-      ElMessage.warning(message || '请求冲突，请稍后重试')
+      ElMessage.error(message || '请求冲突，请稍后重试')
       break
 
     case 500:

@@ -417,21 +417,11 @@
             getCoaches();
         });
         
-        // 获取CSRF令牌
-        function getCsrfToken() {
-            const name = 'XSRF-TOKEN=';
-            const decodedCookie = decodeURIComponent(document.cookie);
-            const ca = decodedCookie.split(';');
-            for(let i = 0; i < ca.length; i++) {
-                let c = ca[i];
-                while (c.charAt(0) == ' ') {
-                    c = c.substring(1);
-                }
-                if (c.indexOf(name) == 0) {
-                    return c.substring(name.length, c.length);
-                }
-            }
-            return '';
+        // Phase 4: 统一构造带 JWT 的请求头
+        function authHeaders(extra = {}) {
+            const token = localStorage.getItem('token');
+            return Object.assign({ 'Content-Type': 'application/json' }, extra,
+                token ? { 'Authorization': 'Bearer ' + token } : {});
         }
 
         // 显示/隐藏加载动画
@@ -465,7 +455,7 @@
             showLoading();
             
             fetch('/api/admin/coaches', {
-                credentials: 'include'
+                headers: authHeaders()
             })
             .then(response => response.json())
             .then(data => {
@@ -569,7 +559,7 @@
             showLoading();
             
             fetch(`/api/admin/coaches/${id}`, {
-                credentials: 'include'
+                headers: authHeaders()
             })
             .then(response => response.json())
             .then(data => {
@@ -641,11 +631,7 @@
             
             fetch(url, {
                 method: method,
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-XSRF-TOKEN': getCsrfToken()
-                },
-                credentials: 'include',
+                headers: authHeaders(),
                 body: JSON.stringify(coachData)
             })
             .then(response => response.json())
@@ -673,10 +659,7 @@
             
             fetch(`/api/admin/coaches/${id}/status?status=${newStatus}`, {
                 method: 'PATCH',
-                headers: {
-                    'X-XSRF-TOKEN': getCsrfToken()
-                },
-                credentials: 'include'
+                headers: authHeaders()
             })
             .then(response => response.json())
             .then(data => {
@@ -705,10 +688,7 @@
             
             fetch(`/api/admin/coaches/${id}`, {
                 method: 'DELETE',
-                headers: {
-                    'X-XSRF-TOKEN': getCsrfToken()
-                },
-                credentials: 'include'
+                headers: authHeaders()
             })
             .then(response => response.json())
             .then(data => {
@@ -738,10 +718,7 @@
             
             fetch('/api/admin/coaches/init', {
                 method: 'POST',
-                headers: {
-                    'X-XSRF-TOKEN': getCsrfToken()
-                },
-                credentials: 'include'
+                headers: authHeaders()
             })
             .then(response => response.json())
             .then(data => {

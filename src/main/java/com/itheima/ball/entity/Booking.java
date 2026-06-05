@@ -73,6 +73,11 @@ public class Booking {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
+    /** 乐观锁版本号. */
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version = 0L;
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();

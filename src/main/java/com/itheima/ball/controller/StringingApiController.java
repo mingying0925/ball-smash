@@ -4,13 +4,13 @@ import com.itheima.ball.common.ApiResponse;
 import com.itheima.ball.entity.StringMaterial;
 import com.itheima.ball.entity.StringingOrder;
 import com.itheima.ball.exception.BusinessException;
+import com.itheima.ball.security.AuthContext;
 import com.itheima.ball.service.StringingConfigService;
 import com.itheima.ball.service.StringingOrderService;
 import com.itheima.ball.service.StringMaterialService;
-import com.itheima.ball.common.Constants;
-import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -82,8 +82,8 @@ public class StringingApiController {
      * 创建穿线订单
      */
     @PostMapping("/orders")
-    public ApiResponse<StringingOrder> createOrder(@RequestBody StringingOrder order, HttpSession session) {
-        Long userId = (Long) session.getAttribute(Constants.SESSION_USER_ID);
+    public ApiResponse<StringingOrder> createOrder(@RequestBody StringingOrder order, Authentication authentication) {
+        Long userId = AuthContext.extractUserId(authentication);
         if (userId == null) {
             return ApiResponse.unauthorized("请先登录");
         }
@@ -92,16 +92,11 @@ public class StringingApiController {
         return ApiResponse.success(createdOrder);
     }
 
-    /**
-     * 获取我的订单
-     */
     @GetMapping("/orders/my")
-    public ApiResponse<List<StringingOrder>> getMyOrders(@RequestParam(required = false) Long userId, HttpSession session) {
+    public ApiResponse<List<StringingOrder>> getMyOrders(@RequestParam(required = false) Long userId, Authentication authentication) {
+        Long authUserId = AuthContext.extractUserId(authentication);
         if (userId == null) {
-            Object sessionUserId = session.getAttribute(Constants.SESSION_USER_ID);
-            if (sessionUserId != null) {
-                userId = (Long) sessionUserId;
-            }
+            userId = authUserId;
         }
         if (userId == null) {
             return ApiResponse.unauthorized("请先登录");

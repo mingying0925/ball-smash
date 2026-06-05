@@ -83,8 +83,11 @@ const coachStats = computed(() => {
   ]
 })
 
-// 价格显示（假设后端传来的是分）
+// 价格显示：后端 CoachDTO.priceDisplay 已是格式化字符串（如 "¥200"），优先使用
 const priceDisplay = computed(() => {
+  if (props.coach.priceDisplay) {
+    return props.coach.priceDisplay.replace(/^¥/, '')
+  }
   const price = props.coach.price || 0
   return price >= 100 ? Math.floor(price / 100) : price
 })

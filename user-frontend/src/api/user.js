@@ -18,19 +18,19 @@ export function login(data) {
   })
 }
 
-// 退出登录
-export function logout() {
-  return request({
-    url: '/user/logout',
-    method: 'post'
-  })
-}
-
 // 获取用户信息
 export function getUserInfo() {
   return request({
     url: '/user/info',
     method: 'get'
+  })
+}
+
+// 退出登录 - 将 token 写入 Redis 黑名单
+export function logout() {
+  return request({
+    url: '/user/logout',
+    method: 'post'
   })
 }
 
@@ -78,9 +78,10 @@ export function deleteAccount(data) {
   })
 }
 
-export function clearAllUsersDev() {
+export function clearAllUsersDev(opsToken) {
   return request({
     url: '/user/dev/clear-all-users',
-    method: 'delete'
+    method: 'delete',
+    headers: opsToken ? { 'X-Dev-Ops-Token': opsToken } : {}
   })
 }

@@ -8,7 +8,7 @@ export const useUserStore = defineStore('user', () => {
   const token = ref(localStorage.getItem('token') || '')
 
   // 计算属性
-  const isLoggedIn = computed(() => !!userInfo.value)
+  const isLoggedIn = computed(() => !!userInfo.value && !!token.value)
   const username = computed(() => userInfo.value?.username || '')
   const memberLevel = computed(() => userInfo.value?.memberLevel || 0)
   const isMember = computed(() => memberLevel.value > 0)
@@ -16,20 +16,26 @@ export const useUserStore = defineStore('user', () => {
   // 登录
   async function login(credentials) {
     const res = await loginApi(credentials)
-    userInfo.value = res.data
-    if (res.data.token) {
-      token.value = res.data.token
-      localStorage.setItem('token', res.data.token)
+    // Phase 4：后端返回结构 { token, user }
+    const payload = res.data || {}
+    const newToken = payload.token
+    const newUser = payload.user
+    if (newToken) {
+      token.value = newToken
+      localStorage.setItem('token', newToken)
+    }
+    if (newUser) {
+      userInfo.value = newUser
     }
     return res
   }
 
-  // 退出登录
+  // 退出登录 - 先调后端写黑名单（失败不阻塞本地清理，避免已失效 token 卡死登出）
   async function logout() {
     try {
       await logoutApi()
     } catch (error) {
-      console.error('退出登录失败:', error)
+      console.warn('后端登出请求失败，本地状态仍会清理:', error.message)
     } finally {
       userInfo.value = null
       token.value = ''

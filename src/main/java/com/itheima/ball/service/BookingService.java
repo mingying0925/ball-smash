@@ -7,15 +7,17 @@ import com.itheima.ball.exception.BusinessException;
 import com.itheima.ball.repository.BookingRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.annotation.Isolation;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 @Slf4j
 @Service
@@ -36,26 +38,57 @@ public class BookingService {
         return bookingRepository.findAll(pageable);
     }
 
-    @Transactional(isolation = Isolation.SERIALIZABLE)
+    @Transactional
     public Booking addBooking(final Booking booking) {
         log.info("创建预约: 场地ID={}, 日期={}, 时段={}",
                 booking.getCourtId(), booking.getDate(), booking.getTimeSlot());
 
-        if (isBookingConflicted(booking.getCourtId(), booking.getDate(), booking.getTimeSlot())) {
-            log.warn("预约冲突: 场地ID={}, 日期={}, 时段={}",
-                    booking.getCourtId(), booking.getDate(), booking.getTimeSlot());
-            throw new BusinessException(Constants.HTTP_CONFLICT, "该时间段已被预约");
+        final int maxRetries = MAX_OPTIMISTIC_RETRY;
+        int retryCount = 0;
+
+        while (true) {
+            try {
+                if (isBookingConflicted(booking.getCourtId(), booking.getDate(), booking.getTimeSlot())) {
+                    log.warn("预约冲突: 场地ID={}, 日期={}, 时段={}",
+                            booking.getCourtId(), booking.getDate(), booking.getTimeSlot());
+                    throw new BusinessException(Constants.HTTP_CONFLICT, "该时间段已被预约");
+                }
+
+                calculateBookingPrice(booking);
+
+                booking.setStatus(Constants.BOOKING_STATUS_NORMAL);
+                booking.setPaymentStatus(Constants.PAYMENT_STATUS_UNPAID);
+
+                Booking savedBooking = bookingRepository.saveAndFlush(booking);
+                log.info("预约创建成功: ID={}", savedBooking.getId());
+
+                return savedBooking;
+            } catch (OptimisticLockingFailureException e) {
+                retryCount++;
+                log.warn("预约乐观锁冲突，重试第{}次", retryCount);
+                if (retryCount >= maxRetries) {
+                    throw new BusinessException(Constants.HTTP_CONFLICT, "预约冲突，请稍后重试");
+                }
+                sleepBackoff(retryCount);
+            } catch (DataIntegrityViolationException e) {
+                log.warn("预约唯一索引冲突: 场地ID={}, 日期={}, 时段={}",
+                        booking.getCourtId(), booking.getDate(), booking.getTimeSlot());
+                throw new BusinessException(Constants.HTTP_CONFLICT, "该时间段已被预约");
+            }
         }
+    }
 
-        calculateBookingPrice(booking);
+    private static final int MAX_OPTIMISTIC_RETRY = 3;
+    private static final long RETRY_BACKOFF_BASE_MS = 50L;
 
-        booking.setStatus(Constants.BOOKING_STATUS_NORMAL);
-        booking.setPaymentStatus(Constants.PAYMENT_STATUS_UNPAID);
-
-        Booking savedBooking = bookingRepository.save(booking);
-        log.info("预约创建成功: ID={}", savedBooking.getId());
-
-        return savedBooking;
+    private void sleepBackoff(int retryCount) {
+        long jitter = ThreadLocalRandom.current().nextLong(RETRY_BACKOFF_BASE_MS);
+        long sleep = RETRY_BACKOFF_BASE_MS * retryCount + jitter;
+        try {
+            Thread.sleep(sleep);
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     private void calculateBookingPrice(final Booking booking) {

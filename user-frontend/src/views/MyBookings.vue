@@ -62,7 +62,7 @@
           >
             <div class="booking-info">
               <div class="main-info">
-                <div class="court-name">场地 #{{ booking.courtId }}</div>
+                <div class="court-name">{{ booking.courtName || ('场地 #' + booking.courtId) }}</div>
                 <div class="booking-time">
                   <el-icon><Calendar /></el-icon>
                   {{ booking.date }} {{ booking.timeSlot }}

@@ -11,51 +11,59 @@ import com.itheima.ball.service.CoachService;
 import com.itheima.ball.service.CourtService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
 
 import java.math.BigDecimal;
+import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.List;
 
 @Component
 public class DataInitializer implements ApplicationRunner {
     private static final Logger logger = LoggerFactory.getLogger(DataInitializer.class);
-    @Autowired
-    private AdminService adminService;
 
-    @Autowired
-    private CourtService courtService;
+    private final AdminService adminService;
+    private final CourtService courtService;
+    private final StringMaterialRepository stringMaterialRepository;
+    private final StringingConfigRepository stringingConfigRepository;
+    private final CoachService coachService;
+    private final BCryptPasswordEncoder passwordEncoder;
 
-    @Autowired
-    private StringMaterialRepository stringMaterialRepository;
+    @Value("${app.admin.initial-password:}")
+    private String adminInitialPassword;
 
-    @Autowired
-    private StringingConfigRepository stringingConfigRepository;
+    @Value("${spring.profiles.active:default}")
+    private String activeProfile;
 
-    @Autowired
-    private CoachService coachService;
+    private static final String PASSWORD_CHARS =
+            "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789!@#$%^&*";
+    private static final SecureRandom RANDOM = new SecureRandom();
+
+    public DataInitializer(AdminService adminService,
+                           CourtService courtService,
+                           StringMaterialRepository stringMaterialRepository,
+                           StringingConfigRepository stringingConfigRepository,
+                           CoachService coachService,
+                           BCryptPasswordEncoder passwordEncoder) {
+        this.adminService = adminService;
+        this.courtService = courtService;
+        this.stringMaterialRepository = stringMaterialRepository;
+        this.stringingConfigRepository = stringingConfigRepository;
+        this.coachService = coachService;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     @Override
-    public void run(ApplicationArguments args) throws Exception {
-        // 初始化管理员账号
-        if (!adminService.existsByUsername("admin")) {
-            Admin admin = new Admin();
-            admin.setUsername("admin");
-            // 警告：默认密码仅用于开发环境，生产环境必须修改
-            admin.setPassword("123456");
-            adminService.saveAdmin(admin);
-            logger.warn("==========================================");
-            logger.warn("默认管理员账号已创建: admin/123456");
-            logger.warn("警告：生产环境必须立即修改密码！");
-            logger.warn("==========================================");
-        }
+    public void run(ApplicationArguments args) {
+        initAdmin();
 
         // 初始化场地（增加到10个场地）
         if (courtService.getAllCourts().size() < 10) {
-            // 添加足够的场地，确保至少有10个
             int existingCount = courtService.getAllCourts().size();
             for (int i = existingCount + 1; i <= 10; i++) {
                 Court court = new Court();
@@ -89,6 +97,57 @@ public class DataInitializer implements ApplicationRunner {
 
         // 初始化教练数据
         coachService.initDefaultCoaches();
+    }
+
+    /**
+     * 初始化管理员账号.
+     * 优先使用配置项 app.admin.initial-password；未配置则随机生成 16 位强密码并打印日志.
+     */
+    private void initAdmin() {
+        if (adminService.existsByUsername("admin")) {
+            return;
+        }
+
+        String rawPassword;
+        boolean fromConfig = StringUtils.hasText(adminInitialPassword);
+
+        if (fromConfig) {
+            rawPassword = adminInitialPassword;
+        } else {
+            rawPassword = generateRandomPassword(16);
+        }
+
+        Admin admin = new Admin();
+        admin.setUsername("admin");
+        admin.setPassword(passwordEncoder.encode(rawPassword));
+        adminService.saveAdmin(admin);
+
+        if (fromConfig) {
+            logger.warn("==========================================");
+            logger.warn("默认管理员账号已创建: admin");
+            logger.warn("密码来源: 配置文件 app.admin.initial-password");
+            logger.warn("警告：生产环境请通过环境变量 APP_ADMIN_INITIAL_PASSWORD 注入强密码！");
+            logger.warn("==========================================");
+        } else {
+            logger.warn("==========================================");
+            logger.warn("默认管理员账号已创建: admin");
+            logger.warn("初始密码 (随机生成，请立即记录并修改): {}", rawPassword);
+            logger.warn("环境: {}", activeProfile);
+            logger.warn("==========================================");
+        }
+    }
+
+    /**
+     * 生成包含大小写字母、数字、符号的强密码.
+     * @param length 密码长度
+     * @return 随机密码
+     */
+    private String generateRandomPassword(int length) {
+        StringBuilder sb = new StringBuilder(length);
+        for (int i = 0; i < length; i++) {
+            sb.append(PASSWORD_CHARS.charAt(RANDOM.nextInt(PASSWORD_CHARS.length())));
+        }
+        return sb.toString();
     }
 
     private StringMaterial createStringMaterial(String name, String description, BigDecimal price, int stock) {

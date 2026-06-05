@@ -6,9 +6,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -45,15 +48,69 @@ public final class GlobalExceptionHandler {
      */
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ApiResponse<Object>> handleBusinessException(
-            final BusinessException ex, 
+            final BusinessException ex,
             final HttpServletRequest request) {
-        
+
         log.warn("业务异常 [{}]: {}", request.getRequestURI(), ex.getMessage());
-        
+
         ApiResponse<Object> response = ApiResponse.fail(ex.getCode(), ex.getMessage())
                 .withPath(request.getRequestURI());
-        
+
         return new ResponseEntity<>(response, HttpStatus.valueOf(ex.getCode()));
+    }
+
+    /**
+     * 处理Spring Security无权访问异常.
+     * <p>由 {@link com.itheima.ball.service.DevOpsGuardService} 等守护型服务抛出，
+     * 统一转为 403 + 业务消息，防止泄漏具体原因（profile、token 等）.</p>
+     */
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ApiResponse<Object>> handleAccessDeniedException(
+            final AccessDeniedException ex,
+            final HttpServletRequest request) {
+
+        log.warn("访问被拒绝 [{}]: {}", request.getRequestURI(), ex.getMessage());
+
+        ApiResponse<Object> response = ApiResponse.forbidden("权限不足，无法访问该资源")
+                .withPath(request.getRequestURI());
+
+        return new ResponseEntity<>(response, HttpStatus.FORBIDDEN);
+    }
+
+    /**
+     * 处理乐观锁冲突异常（{@code @Version} 触发）.
+     * <p>业务层 {@code BookingService} 已做重试，理论上不该逃逸到此处；
+     * 此处作为安全网：最终仍冲突时给出友好提示.</p>
+     */
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ResponseEntity<ApiResponse<Object>> handleOptimisticLockingFailureException(
+            final OptimisticLockingFailureException ex,
+            final HttpServletRequest request) {
+
+        log.warn("乐观锁冲突 [{}]: {}", request.getRequestURI(), ex.getMessage());
+
+        ApiResponse<Object> response = ApiResponse.conflict("当前操作太火爆了，被别人抢先一步啦，请重新尝试")
+                .withPath(request.getRequestURI());
+
+        return new ResponseEntity<>(response, HttpStatus.CONFLICT);
+    }
+
+    /**
+     * 处理数据完整性异常（如唯一索引冲突、外键约束等）.
+     * <p>常见场景：并发预约同一时段触发数据库唯一索引，由业务层 409 提示.
+     * 业务层 catch 失败时由此处兜底.</p>
+     */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ApiResponse<Object>> handleDataIntegrityViolationException(
+            final DataIntegrityViolationException ex,
+            final HttpServletRequest request) {
+
+        log.warn("数据完整性冲突 [{}]: {}", request.getRequestURI(), ex.getMostSpecificCause().getMessage());
+
+        ApiResponse<Object> response = ApiResponse.conflict("当前场地太火爆了，被别人抢先一步啦，请重新选择时段")
+                .withPath(request.getRequestURI());
+
+        return new ResponseEntity<>(response, HttpStatus.CONFLICT);
     }
     
     // ==================== 参数验证异常处理 ====================
